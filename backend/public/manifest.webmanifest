@@ -1,0 +1,9 @@
+{
+  "name": "HGRM MIS",
+  "short_name": "HGRM",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "icons": []
+}
