@@ -11,6 +11,7 @@ use App\Models\Programme;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\CaseWorkflow;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
@@ -59,8 +60,10 @@ class DemoDataSeeder extends Seeder
         ];
         $firstNames = ['Chikondi', 'Mphatso', 'Tadala', 'Kondwani', 'Thokozani', 'Madalitso', 'Chisomo', 'Limbani'];
 
+        $base = CarbonImmutable::now();
+        $at = fn (CarbonImmutable $d) => $d->greaterThan($base) ? $base : $d; // never in the future
         for ($i = 0; $i < 150; $i++) {
-            $created = Carbon::now()->subDays(random_int(0, 330))->setTime(random_int(7, 17), random_int(0, 59));
+            $created = $base->subDays(random_int(0, 330))->setTime(random_int(7, 17), random_int(0, 59));
             Carbon::setTestNow($created);
             $district = $districts->random();
             $case = $workflow->register([
@@ -79,18 +82,20 @@ class DemoDataSeeder extends Seeder
             ], $users['operator'], $channels[array_rand($channels)]);
 
             $stage = random_int(0, 9);
+            // Only the demo Zomba officer acts on Zomba cases; elsewhere actions are unattributed
+            $officer = $district->id === $zomba->id ? $users['district_officer'] : null;
             if ($stage >= 2) {
-                Carbon::setTestNow($created->copy()->addDays(1));
+                Carbon::setTestNow($at($created->addDays(1)));
                 $workflow->refer($case, $users['supervisor'], AssignedLevel::District, null, 'Please verify with the community.');
             }
             if ($stage >= 3) {
-                Carbon::setTestNow($created->copy()->addDays(3));
-                $workflow->startInvestigation($case, $users['district_officer']);
-                $workflow->addAction($case, $users['district_officer'], ActionType::Visit, 'Visited the household and the village committee.', $created->copy()->addDays(4)->toDateString());
+                Carbon::setTestNow($at($created->addDays(3)));
+                $workflow->startInvestigation($case, $officer);
+                $workflow->addAction($case, $officer, ActionType::Visit, 'Visited the household and the village committee.', $at($created->addDays(4))->toDateString());
             }
             if ($stage >= 5) {
-                Carbon::setTestNow($created->copy()->addDays(random_int(5, 25)));
-                $workflow->resolve($case, $users['district_officer'], 'Verified with the payment list; issue corrected for the next pay cycle.');
+                Carbon::setTestNow($at($created->addDays(random_int(5, 25))));
+                $workflow->resolve($case, $officer, 'Verified with the payment list; issue corrected for the next pay cycle.');
             }
             if ($stage >= 7) {
                 $workflow->giveFeedback($case, $users['operator'], 'Your issue was resolved. You will be paid in the next cycle.', false);

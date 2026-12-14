@@ -66,7 +66,7 @@ class SyncController extends Controller
     {
         $request->validate(['since' => ['nullable', 'date']]);
         $cases = CaseQuery::for($request->user(), ['updated_since' => $request->input('since')])
-            ->with(['caseType', 'programme', 'district', 'complainant', 'actions.user'])
+            ->with(['caseType', 'programme', 'district', 'complainant', 'presenter', 'actions.user'])
             ->orderBy('updated_at')->limit(500)->get();
 
         return response()->json([
