@@ -83,6 +83,15 @@ class UserController extends Controller
         return back()->with('success', "Temporary password for {$user->name}: {$temp}");
     }
 
+    public function resetTwoFactor(User $user): RedirectResponse
+    {
+        $user->forceFill(['two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null])->save();
+        $user->tokens()->delete();
+        AuditLogger::log('user.two_factor_reset', $user);
+
+        return back()->with('success', "Two-factor sign-in removed for {$user->name}. They can set it up again under Security.");
+    }
+
     private function validated(Request $request, ?User $user = null): array
     {
         $data = $request->validate([

@@ -63,4 +63,10 @@ return [
         'access_token' => env('EXPO_ACCESS_TOKEN'),
     ],
 
+    'map' => [
+        // Any XYZ tile server. The OpenStreetMap default suits light use; host tiles or use a provider for heavy use.
+        'tile_url' => env('MAP_TILE_URL', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+        'attribution' => env('MAP_TILE_ATTRIBUTION', '&copy; OpenStreetMap contributors'),
+    ],
+
 ];

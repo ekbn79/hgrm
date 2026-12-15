@@ -11,7 +11,7 @@ class DashboardService
 {
     public function summary(User $user, array $filters = []): array
     {
-        $base = fn () => CaseQuery::for($user, $filters);
+        $base = fn () => CaseQuery::for($user, $filters, true);
 
         $total = $base()->count();
         $open = $base()->open()->count();

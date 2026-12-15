@@ -117,38 +117,39 @@ class GrmCase extends Model
 
     public function scopeOpen(Builder $q): Builder
     {
-        return $q->whereIn('status', CaseStatus::open());
+        return $q->whereIn($q->qualifyColumn('status'), CaseStatus::open());
     }
 
     public function scopeOverdue(Builder $q): Builder
     {
-        return $q->open()->whereNotNull('due_at')->where('due_at', '<', now());
+        return $q->open()->whereNotNull($q->qualifyColumn('due_at'))->where($q->qualifyColumn('due_at'), '<', now());
     }
 
     /**
      * Row-level data scope by role (FRQ011, NFFRQ016): district officers see their district,
      * programme officers see their programme, sensitive (GBV/SEA) cases need an extra permission.
      */
-    public function scopeVisibleTo(Builder $q, User $user): Builder
+    /** With $aggregate, users holding reports.national count every district (used for totals only, never case lists). */
+    public function scopeVisibleTo(Builder $q, User $user, bool $aggregate = false): Builder
     {
-        if (! $user->hasPermission('cases.view_all')) {
+        if (! $user->hasPermission('cases.view_all') && ! ($aggregate && $user->hasPermission('reports.national'))) {
             $q->where(function (Builder $w) use ($user) {
                 $matched = false;
                 if ($user->hasPermission('cases.view_district') && $user->district_id) {
-                    $w->orWhere('district_id', $user->district_id);
+                    $w->orWhere('grm_cases.district_id', $user->district_id);
                     $matched = true;
                 }
                 if ($user->hasPermission('cases.view_programme') && $user->programme_id) {
-                    $w->orWhere('programme_id', $user->programme_id);
+                    $w->orWhere('grm_cases.programme_id', $user->programme_id);
                     $matched = true;
                 }
-                $w->orWhere('assigned_to', $user->id)->orWhere('presented_by', $user->id);
+                $w->orWhere('grm_cases.assigned_to', $user->id)->orWhere('grm_cases.presented_by', $user->id);
             });
         }
         if (! $user->hasPermission('cases.view_sensitive')) {
             $q->where(function (Builder $w) use ($user) {
                 $w->whereDoesntHave('caseType', fn (Builder $t) => $t->where('is_sensitive', true))
-                    ->orWhere('assigned_to', $user->id);
+                    ->orWhere('grm_cases.assigned_to', $user->id);
             });
         }
 

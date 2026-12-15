@@ -46,6 +46,11 @@ class EnforceAccountPolicy
             return redirect()->route('password.change')->with('warning', 'Your password has expired. Please set a new one.');
         }
 
+        if (! $request->expectsJson() && ! $user->hasTwoFactor() && Setting::get('auth.two_factor_required', false)
+            && ! $request->routeIs('security*', 'password.change*', 'logout')) {
+            return redirect()->route('security')->with('warning', 'Two-factor sign-in is required. Please set it up to continue.');
+        }
+
         return $next($request);
     }
 

@@ -26,6 +26,7 @@
                         <a href="{{ route('admin.users.edit', $usr) }}" class="btn-secondary !py-1">Edit</a>
                         @if($usr->isLocked() || !$usr->is_active)<form method="POST" action="{{ route('admin.users.unlock', $usr) }}" class="inline">@csrf<button class="btn-secondary !py-1">Unlock</button></form>@endif
                         <form method="POST" action="{{ route('admin.users.reset-password', $usr) }}" class="inline" onsubmit="return confirm('Reset this user\'s password?')">@csrf<button class="btn-secondary !py-1">Reset password</button></form>
+                        @if($usr->hasTwoFactor())<form method="POST" action="{{ route('admin.users.reset-two-factor', $usr) }}" class="inline" onsubmit="return confirm('Remove this user\'s two-factor sign-in? They will need to set it up again.')">@csrf<button class="btn-secondary !py-1">Reset 2FA</button></form>@endif
                     </td>
                 </tr>
             @endforeach
