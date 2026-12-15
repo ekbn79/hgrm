@@ -102,6 +102,7 @@ class ReferenceDataSeeder extends Seeder
             'auth.max_attempts' => [4, 'Failed sign-ins before the account is locked'],
             'auth.lockout_minutes' => [15, 'Minutes an account stays locked'],
             'auth.idle_account_days' => [90, 'Disable accounts not used for this many days'],
+            'auth.two_factor_required' => [false, 'Require every staff user to use two-factor sign-in (authenticator app)'],
             'auth.api_idle_minutes' => [720, 'Mobile token idle timeout (minutes)'],
             'password.min_length' => [10, 'Minimum password length'],
             'password.require_mixed_case' => [true, 'Require upper and lower case'],

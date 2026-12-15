@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Auth\LoginService;
 use App\Services\Auth\PasswordPolicy;
@@ -24,10 +25,47 @@ class AuthController extends Controller
     {
         $data = $request->validate(['email' => ['required', 'email'], 'password' => ['required', 'string']]);
         $user = $login->attempt($data['email'], $data['password']);
+        if ($user->hasTwoFactor()) {
+            $request->session()->put('two_factor', ['user_id' => $user->id, 'expires' => now()->addMinutes(5)->timestamp]);
+
+            return redirect()->route('two-factor.challenge');
+        }
+        $login->complete($user);
         Auth::login($user);
         $request->session()->regenerate();
 
         return redirect()->intended('/');
+    }
+
+    public function showTwoFactor(Request $request): View|RedirectResponse
+    {
+        return $this->pendingUser($request) ? view('auth.two-factor') : redirect()->route('login');
+    }
+
+    public function twoFactor(Request $request, LoginService $login): RedirectResponse
+    {
+        $user = $this->pendingUser($request);
+        if (! $user) {
+            return redirect()->route('login')->withErrors(['email' => 'Your sign-in timed out. Please start again.']);
+        }
+        $data = $request->validate(['code' => ['required', 'string', 'max:20']]);
+        $login->verifySecondFactor($user, $data['code']);
+        $request->session()->forget('two_factor');
+        $login->complete($user);
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->intended('/');
+    }
+
+    private function pendingUser(Request $request): ?User
+    {
+        $pending = $request->session()->get('two_factor');
+        if (! $pending || $pending['expires'] < now()->timestamp) {
+            return null;
+        }
+
+        return User::query()->find($pending['user_id']);
     }
 
     public function logout(Request $request): RedirectResponse

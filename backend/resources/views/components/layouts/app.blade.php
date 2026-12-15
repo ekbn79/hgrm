@@ -70,6 +70,7 @@
             <p class="truncate text-xs text-slate-400">{{ $u->role?->name }}{{ $u->district ? ' · '.$u->district->name : '' }}{{ $u->programme ? ' · '.$u->programme->code : '' }}</p>
             <div class="mt-3 flex gap-2">
                 <a href="{{ route('password.change') }}" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Password</a>
+                <a href="{{ route('security') }}" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Security</a>
                 <form id="logout-form" method="POST" action="{{ route('logout') }}" class="flex-1">@csrf
                     <button class="w-full rounded-lg bg-white/5 py-1.5 text-xs text-slate-300 hover:bg-white/10">Sign out</button>
                 </form>

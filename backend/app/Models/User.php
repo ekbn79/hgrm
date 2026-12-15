@@ -18,7 +18,7 @@ class User extends Authenticatable
 
     protected $fillable = ['name', 'email', 'phone', 'password', 'role_id', 'district_id', 'programme_id', 'is_active'];
 
-    protected $hidden = ['password', 'remember_token', 'two_factor_secret'];
+    protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
 
     private ?array $permissionCache = null;
 
@@ -33,7 +33,14 @@ class User extends Authenticatable
             'last_login_at' => 'datetime',
             'last_activity_at' => 'datetime',
             'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && $this->two_factor_secret !== null;
     }
 
     protected function email(): Attribute

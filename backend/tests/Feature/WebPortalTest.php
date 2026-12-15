@@ -51,7 +51,7 @@ class WebPortalTest extends TestCase
         $operator = $this->user('operator');
         $case = app(CaseWorkflow::class)->register(['description' => 'Smoke test case', 'complainant' => ['first_name' => 'Tadala', 'phone' => '0999000111']], $operator, CaseChannel::CallCentre);
 
-        foreach (['/dashboard', '/cases', '/cases/create', "/cases/{$case->reference}", '/reports', '/notifications', '/help', '/password',
+        foreach (['/dashboard', '/cases', '/cases/create', "/cases/{$case->reference}", '/reports', '/notifications', '/help', '/password', '/security',
             '/admin/users', '/admin/users/create', '/admin/roles', '/admin/reference', '/admin/api-clients', '/admin/settings', '/admin/audit', '/admin/system'] as $url) {
             $this->actingAs($admin)->get($url)->assertOk();
         }

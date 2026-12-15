@@ -6,11 +6,14 @@ use App\Http\Controllers\Web\CaseController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\NotificationController;
 use App\Http\Controllers\Web\ReportController;
+use App\Http\Controllers\Web\SecurityController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::get('two-factor', [AuthController::class, 'showTwoFactor'])->name('two-factor.challenge');
+    Route::post('two-factor', [AuthController::class, 'twoFactor'])->middleware('throttle:login');
 });
 
 Route::middleware('auth')->group(function () {
@@ -18,6 +21,10 @@ Route::middleware('auth')->group(function () {
     Route::get('password', [AuthController::class, 'showChangePassword'])->name('password.change');
     Route::post('password', [AuthController::class, 'changePassword'])->name('password.change.store');
     Route::view('help', 'help')->name('help');
+    Route::get('security', [SecurityController::class, 'show'])->name('security');
+    Route::post('security/two-factor', [SecurityController::class, 'enable'])->name('security.enable');
+    Route::post('security/two-factor/disable', [SecurityController::class, 'disable'])->name('security.disable');
+    Route::post('security/recovery-codes', [SecurityController::class, 'regenerateCodes'])->name('security.codes');
 
     Route::get('/', fn () => redirect()->route(auth()->user()->hasPermission('dashboard.view') ? 'dashboard' : 'cases.index'));
     Route::get('dashboard', DashboardController::class)->middleware('permission:dashboard.view')->name('dashboard');
@@ -47,6 +54,7 @@ Route::middleware('auth')->group(function () {
             Route::resource('users', Admin\UserController::class)->except(['show', 'destroy']);
             Route::post('users/{user}/unlock', [Admin\UserController::class, 'unlock'])->name('users.unlock');
             Route::post('users/{user}/reset-password', [Admin\UserController::class, 'resetPassword'])->name('users.reset-password');
+            Route::post('users/{user}/reset-two-factor', [Admin\UserController::class, 'resetTwoFactor'])->name('users.reset-two-factor');
         });
         Route::middleware('permission:roles.manage')->group(function () {
             Route::get('roles', [Admin\RoleController::class, 'index'])->name('roles.index');

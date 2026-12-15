@@ -10,7 +10,7 @@ type AuthCtx = {
   user: User | null;
   ready: boolean;
   offline: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
+  signIn: (email: string, password: string, code?: string) => Promise<void>;
   signOut: (force?: boolean) => Promise<{ blocked: number } | void>;
   can: (permission: string) => boolean;
 };
@@ -50,9 +50,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })();
   }, []);
 
-  const signIn = useCallback(async (email: string, password: string) => {
+  const signIn = useCallback(async (email: string, password: string, code?: string) => {
     try {
-      const res = await api<{ token: string; user: User }>('/auth/login', { body: { email, password, device_name: 'HGRM mobile' } });
+      const res = await api<{ token: string; user: User }>('/auth/login', { body: { email, password, device_name: 'HGRM mobile', ...(code ? { code } : {}) } });
       await tokenStore.set(res.token);
       const salt = Crypto.randomUUID();
       await SecureStore.setItemAsync(VERIFIER, JSON.stringify({ email: email.toLowerCase(), salt, hash: await verifier(email, password, salt) }));

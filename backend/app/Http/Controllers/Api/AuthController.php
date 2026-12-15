@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\DeviceToken;
+use App\Models\Setting;
 use App\Services\AuditLogger;
 use App\Services\Auth\LoginService;
 use App\Services\Auth\PasswordPolicy;
@@ -20,8 +21,22 @@ class AuthController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
             'device_name' => ['required', 'string', 'max:100'],
+            'code' => ['nullable', 'string', 'max:20'],
         ]);
         $user = $login->attempt($data['email'], $data['password']);
+        if ($user->hasTwoFactor()) {
+            if (empty($data['code'])) {
+                return response()->json([
+                    'message' => 'Enter the 6-digit code from your authenticator app.',
+                    'two_factor_required' => true,
+                    'errors' => ['code' => ['Enter the 6-digit code from your authenticator app.']],
+                ], 422);
+            }
+            $login->verifySecondFactor($user, $data['code']);
+        } elseif (Setting::get('auth.two_factor_required', false)) {
+            return response()->json(['message' => 'Two-factor sign-in is required. Set it up in the web portal under Security first.', 'code' => 'two_factor_setup_required'], 403);
+        }
+        $login->complete($user);
         $token = $user->createToken($data['device_name'], ['*'], now()->addDays(30));
 
         return response()->json(['token' => $token->plainTextToken, 'user' => $this->profile($user)]);

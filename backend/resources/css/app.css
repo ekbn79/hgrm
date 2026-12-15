@@ -35,3 +35,4 @@
     .nav-link { @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white; }
     .nav-link-active { @apply bg-gradient-to-r from-brand-500/20 to-accent-500/10 text-white ring-1 ring-white/10; }
 }
+[x-cloak] { display: none !important; }
