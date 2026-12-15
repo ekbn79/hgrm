@@ -4,7 +4,7 @@ name: hgrm
 
 x-app: &app
   build: { context: ./backend, target: app }
-  image: hgrm/app:latest
+  image: ${HGRM_APP_IMAGE:-hgrm/app:latest}
   env_file: .env
   restart: unless-stopped
   depends_on:
@@ -32,7 +32,7 @@ services:
 
   web:
     build: { context: ./backend, target: web }
-    image: hgrm/web:latest
+    image: ${HGRM_WEB_IMAGE:-hgrm/web:latest}
     restart: unless-stopped
     depends_on: [app]
     ports:

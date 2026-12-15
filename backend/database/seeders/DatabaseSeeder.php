@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        if (app()->environment('local', 'testing', 'training') && env('HGRM_SEED_DEMO', false)) {
+        if (app()->environment('local', 'testing', 'training', 'staging') && env('HGRM_SEED_DEMO', false)) {
             $this->call(DemoDataSeeder::class);
         }
     }

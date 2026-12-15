@@ -7,14 +7,15 @@ Modernised management information system for grievances, complaints, questions a
 | Web portal, API, channels, jobs | [`backend/`](backend) | Laravel 13, PHP 8.4, MySQL 8.4, Redis, Blade + Tailwind 4 + Alpine + Chart.js |
 | Field officer mobile app | [`mobile/`](mobile) | Expo SDK 58 / React Native, TypeScript, SQLCipher offline store |
 | Deployment | [`docker-compose.yml`](docker-compose.yml), [`deploy/`](deploy) | Docker (php-fpm, nginx, MySQL, Redis), backup scripts |
-| Documentation | [`docs/`](docs) | Architecture, operations, channels, interoperability, SRS traceability |
+| Documentation | [`docs/`](docs) | Architecture, operations, staging, channels, interoperability, SRS traceability |
 
 ## What it does
 
 - **Case management**: register, classify, refer, investigate, resolve, give feedback, close and reopen. Unique case numbers (`HGRM-YYYY-NNNNNN`), SLA due dates, automatic escalation (community → district → national), duplicate detection, attachments, full action history and printable case cards.
 - **Citizen channels**: walk-in / field registration, **USSD** menu, **two-way SMS** (a single SMS opens a case, which suits deaf and hard-of-hearing complainants), and a **WhatsApp chatbot**. All channels work in English and Chichewa and let people check their case status and rate the service.
-- **Security**: granular role-based access with role inheritance, district / programme row-level scoping, restricted handling of GBV / SEA / child-labour cases, encrypted personal data, password policy and expiry, lockout, idle-account disabling, 30-minute sessions and a full audit log.
-- **Dashboards and reports**: KPIs, trends, breakdowns by district / programme / type / channel, overdue cases, resolution times, satisfaction; CSV export.
+- **Security**: two-factor sign-in with authenticator apps, granular role-based access with role inheritance, district / programme row-level scoping, restricted handling of GBV / SEA / child-labour cases, encrypted personal data, password policy and expiry, lockout, idle-account disabling, 30-minute sessions and a full audit log.
+- **Dashboards, map and reports**: KPIs, trends, a case map, breakdowns by district / programme / type / channel, overdue cases, resolution times, satisfaction; a custom report builder with saved, shared and scheduled reports; PDF and CSV export.
+- **Languages**: citizen channels and the main staff screens in English and Chichewa.
 - **Interoperability**: API keys with scopes for programme MISs, idempotent case intake, signed webhooks through a transactional outbox.
 - **Mobile app**: a dark, card-based "wallet-style" interface for field officers, with offline registration and updates, encrypted local storage, automatic sync, GPS tagging, photo attachments and push notifications.
 
@@ -40,4 +41,4 @@ Tests: `cd backend && php artisan test` and `cd mobile && npm run typecheck`. Bo
 
 ## Production
 
-See [docs/operations.md](docs/operations.md) for the Docker deployment, TLS, backups, scheduled jobs, firewall and monitoring, and [docs/channels.md](docs/channels.md) for setting up USSD, SMS and WhatsApp.
+See [docs/operations.md](docs/operations.md) for the Docker deployment, TLS, backups, scheduled jobs, firewall and monitoring, [docs/staging.md](docs/staging.md) for the staging server and automatic deployments, and [docs/channels.md](docs/channels.md) for setting up USSD, SMS and WhatsApp.

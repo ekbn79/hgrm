@@ -1,6 +1,6 @@
 # Operations: deployment, backups and monitoring
 
-> The Docker files have not yet been built and run end to end on a server. Do a trial deployment on a test server before production.
+> CI builds both Docker images on every push. Try each release on the staging server first (see [staging.md](staging.md)).
 
 ## Server
 
@@ -42,9 +42,14 @@ Keep `APP_KEY` safe and backed up separately: personal data is encrypted with it
 | `hgrm:prune-channel-sessions` | hourly |
 | `hgrm:escalate-overdue` | daily 06:30 |
 | `hgrm:remind-due` | daily 07:00 |
+| `hgrm:send-scheduled-reports` (saved reports as PDF) | daily 06:00 |
 | `hgrm:daily-summary` | daily 17:00 |
 | `hgrm:disable-idle-accounts` (90 days) | daily 01:00 |
 | `sanctum:prune-expired` | daily |
+
+## Map tiles
+
+The case map loads OpenStreetMap tiles by default, which is fine for light use. For heavy use set `MAP_TILE_URL` and `MAP_TILE_ATTRIBUTION` to a commercial or self-hosted tile server.
 
 ## Updates
 
@@ -72,6 +77,7 @@ Restore: `gunzip -c hgrm-db-<stamp>.sql.gz | docker compose exec -T db sh -c 'my
 ## Security checklist
 
 - TLS certificates in `deploy/certs` (Let's Encrypt or the government CA); renew before expiry.
+- Turn on **Settings → auth.two_factor_required** to make every staff user use an authenticator app.
 - `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `SESSION_ENCRYPT=true` in production.
 - Set `TRUSTED_PROXIES` if a load balancer sits in front of nginx.
 - Rotate the WhatsApp token, Africa's Talking key, channel token and partner API keys yearly or when staff leave.
