@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="idle-minutes" content="120">
+    <meta name="theme-color" content="#070b16">
+    
+    <title>Dashboard · HGRM MIS</title>
+    <link rel="preload" as="style" href="build/assets/app-B_pkbJ00.css" /><link rel="preload" as="style" href="build/assets/app-1DTFk8zz.css" /><link rel="modulepreload" as="script" href="build/assets/app-Dx_iUtNv.js" /><link rel="stylesheet" href="build/assets/app-B_pkbJ00.css" /><link rel="stylesheet" href="build/assets/app-1DTFk8zz.css" /><script type="module" src="build/assets/app-Dx_iUtNv.js"></script><script src="proto.js" defer></script></head>
+<body class="h-full bg-slate-50 font-sans text-slate-900 antialiased dark:bg-ink-950 dark:text-slate-100">
+<div x-data="{ open: false }" class="flex min-h-full">
+    <aside :class="open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+           class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-ink-950 bg-[radial-gradient(ellipse_at_top_left,rgba(20,184,138,0.15),transparent_60%)] px-4 py-6 ring-1 ring-white/5 transition-transform">
+        <a href="dashboard.html" class="mb-8 flex items-center gap-3 px-2">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-accent-500 text-lg font-black text-white shadow-lg shadow-brand-500/30">H</span>
+            <span>
+                <span class="block text-sm font-bold text-white">HGRM MIS</span>
+                <span class="block text-[11px] text-slate-400">Harmonised Grievance Redress</span>
+            </span>
+        </a>
+        <nav class="flex-1 space-y-1 overflow-y-auto">
+                                                                    <a href="dashboard.html" class="nav-link nav-link-active">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2 7-7 7 7 2 2M5 10v10h4v-6h6v6h4V10"/></svg>
+                        Dashboard
+                                            </a>
+                                                                                    <a href="cases.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14l-4-2-3 2-3-2-4 2V6a2 2 0 012-2z"/></svg>
+                        Cases
+                                            </a>
+                                                                                    <a href="case-new.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        Present a case
+                                            </a>
+                                                                                    <a href="map.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"/></svg>
+                        Map
+                                            </a>
+                                                                                    <a href="reports.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M4 20h16"/></svg>
+                        Reports
+                                            </a>
+                                                                                    <a href="alerts.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"/></svg>
+                        Alerts
+                                                    <span class="ml-auto rounded-full bg-rose-500 px-2 text-[11px] font-bold text-white">6</span>
+                                            </a>
+                                                </nav>
+        <div class="mt-6 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+            <p class="truncate text-sm font-semibold text-white">Call Centre Supervisor (Grievance Officer)</p>
+            <p class="truncate text-xs text-slate-400">Call Centre Supervisor (Grievance Officer)</p>
+            <div class="mt-3 flex gap-2">
+                <a href="#proto" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Password</a>
+                <a href="security.html" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Security</a>
+                <form id="logout-form" method="POST" action="index.html" class="flex-1">                    <button class="w-full rounded-lg bg-white/5 py-1.5 text-xs text-slate-300 hover:bg-white/10">Sign out</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+    <div x-show="open" @click="open=false" class="fixed inset-0 z-30 bg-black/50 lg:hidden" x-cloak></div>
+
+    <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+        <header class="sticky top-0 z-20 flex items-center gap-4 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur dark:border-white/5 dark:bg-ink-950/80 sm:px-8">
+            <button @click="open=true" class="lg:hidden" aria-label="Open menu">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="min-w-0 flex-1">
+                <h1 class="truncate text-lg font-bold">Dashboard</h1>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">Live overview of grievances across programmes and districts</p>            </div>
+            <form action="cases.html" class="hidden md:block">
+                <input name="q" value="" placeholder="Search case no., ML number…" class="input w-72">
+            </form>
+<form method="POST" action="#proto" class="flex overflow-hidden rounded-lg ring-1 ring-slate-300 dark:ring-white/10">                                    <button name="locale" value="en" title="English" class="px-2.5 py-1.5 text-xs font-semibold bg-brand-500 text-white">EN</button>
+                                    <button name="locale" value="ny" title="Chichewa" class="px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5">NY</button>
+                            </form>
+            <button onclick="toggleTheme()" class="btn-secondary !px-3" aria-label="Toggle theme">◐</button>
+        </header>
+        <main class="flex-1 px-4 py-6 sm:px-8">
+                                                                                                                        <form class="mb-6 flex flex-wrap items-end gap-3">
+        <div><label class="label">Programme</label>
+            <select name="programme_id" class="input w-44"><option value="">All</option><option value="2" >CSEPWP</option><option value="5" >CYCLONE</option><option value="4" >LEAN</option><option value="6" >OTHER</option><option value="1" >SCTP</option><option value="3" >UBR</option></select></div>
+        <div><label class="label">District</label>
+            <select name="district_id" class="input w-44"><option value="">All</option><option value="16" >Balaka</option><option value="17" >Blantyre</option><option value="18" >Chikwawa</option><option value="19" >Chiradzulu</option><option value="1" >Chitipa</option><option value="7" >Dedza</option><option value="8" >Dowa</option><option value="2" >Karonga</option><option value="9" >Kasungu</option><option value="3" >Likoma</option><option value="10" >Lilongwe</option><option value="20" >Machinga</option><option value="21" >Mangochi</option><option value="11" >Mchinji</option><option value="22" >Mulanje</option><option value="23" >Mwanza</option><option value="4" >Mzimba</option><option value="24" >Neno</option><option value="5" >Nkhata Bay</option><option value="12" >Nkhotakota</option><option value="25" >Nsanje</option><option value="13" >Ntcheu</option><option value="14" >Ntchisi</option><option value="26" >Phalombe</option><option value="6" >Rumphi</option><option value="15" >Salima</option><option value="27" >Thyolo</option><option value="28" >Zomba</option></select></div>
+        <div><label class="label">From</label><input type="date" name="from" value="" class="input"></div>
+        <div><label class="label">To</label><input type="date" name="to" value="" class="input"></div>
+        <button class="btn-secondary">Apply</button>
+    </form>
+
+    <div class="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-6 text-white ring-1 ring-white/10">
+        <div class="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-accent-500/30 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-brand-500/25 blur-3xl"></div>
+        <div class="relative grid gap-6 md:grid-cols-[1.2fr_2fr]">
+            <div>
+                <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Open cases</p>
+                <p class="mt-2 text-6xl font-black tracking-tight">115</p>
+                <p class="mt-2 text-sm text-slate-400">of 154 received · <span class="text-brand-400">41.6% resolved</span></p>
+                <div class="mt-5 flex gap-2">
+                    <a href="case-new.html" class="btn-primary">+ Present a case</a>                    <a href="cases.html" class="btn !bg-white/10 !text-white hover:!bg-white/20">Overdue (107)</a>
+                </div>
+            </div>
+            <div class="h-48"><canvas id="trend"></canvas></div>
+        </div>
+    </div>
+
+    <div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4 xl:grid-cols-6">
+        <a  href="cases.html"  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-accent-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Under investigation</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">54</p>
+    </a>
+        <a  href="cases.html"  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-sky-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Awaiting feedback</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">25</p>
+    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Resolved, caller not yet told</p></a>
+        <a  href="cases.html"  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-rose-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Overdue</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">107</p>
+    </a>
+        <a  href="cases.html"  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-amber-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Escalated</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">0</p>
+    </a>
+        <a  href="cases.html"  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-amber-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Repeat callers</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">0</p>
+    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Possible duplicates</p></a>
+        <a  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-brand-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Avg. days to resolve</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">15.8</p>
+    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Satisfaction –/5</p></a>
+    </div>
+
+    <div class="mb-6 grid gap-4 lg:grid-cols-3">
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">By status</h3><div class="h-56"><canvas id="status"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">By channel</h3><div class="h-56"><canvas id="channel"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">By kind</h3><div class="h-56"><canvas id="kind"></canvas></div></div>
+    </div>
+
+    <div class="mb-6 grid gap-4 lg:grid-cols-2">
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">Cases by district</h3><div class="h-72"><canvas id="district"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">Top case types</h3><div class="h-72"><canvas id="types"></canvas></div></div>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+        <div class="card overflow-hidden">
+            <h3 class="border-b border-slate-200/70 px-5 py-4 text-sm font-bold dark:border-white/5">Needs attention</h3>
+                            <a href="case-HGRM-2026-000066.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000066</p><p class="truncate text-xs text-slate-500">Unfair targeting / exclusion · Balaka</p></div>
+                    <span class="badge bg-slate-500/10 text-slate-600 dark:text-slate-300">Normal</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000079.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000079</p><p class="truncate text-xs text-slate-500">Payment not received · Balaka</p></div>
+                    <span class="badge bg-orange-500/15 text-orange-600 dark:text-orange-300">High</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000135.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000135</p><p class="truncate text-xs text-slate-500">Poor service delivery · Mzimba</p></div>
+                    <span class="badge bg-slate-500/10 text-slate-600 dark:text-slate-300">Normal</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000107.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000107</p><p class="truncate text-xs text-slate-500">Unfair treatment by programme staff · Mulanje</p></div>
+                    <span class="badge bg-orange-500/15 text-orange-600 dark:text-orange-300">High</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000142.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000142</p><p class="truncate text-xs text-slate-500">Lack of information · Mulanje</p></div>
+                    <span class="badge bg-slate-500/5 text-slate-500">Low</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000130.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000130</p><p class="truncate text-xs text-slate-500">Wrong / reduced payment amount · Chikwawa</p></div>
+                    <span class="badge bg-slate-500/10 text-slate-600 dark:text-slate-300">Normal</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000131.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000131</p><p class="truncate text-xs text-slate-500">Grievance (general) · Zomba</p></div>
+                    <span class="badge bg-slate-500/10 text-slate-600 dark:text-slate-300">Normal</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                            <a href="case-HGRM-2026-000038.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000038</p><p class="truncate text-xs text-slate-500">Eligibility / selection criteria · Neno</p></div>
+                    <span class="badge bg-slate-500/5 text-slate-500">Low</span>
+                    <span class="badge bg-rose-500/15 text-rose-500">Overdue</span>                </a>
+                    </div>
+        <div class="card overflow-hidden">
+            <h3 class="border-b border-slate-200/70 px-5 py-4 text-sm font-bold dark:border-white/5">Latest cases</h3>
+                            <a href="case-HGRM-2026-000146.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000146</p><p class="truncate text-xs text-slate-500">SMS · 2 hours from now</p></div>
+                    <span class="badge bg-amber-500/15 text-amber-600 dark:text-amber-300"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Under investigation</span>
+                </a>
+                            <a href="case-HGRM-2026-000154.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000154</p><p class="truncate text-xs text-slate-500">Call centre (toll-free) · 5 hours ago</p></div>
+                    <span class="badge bg-slate-500/15 text-slate-600 dark:text-slate-300"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Closed</span>
+                </a>
+                            <a href="case-HGRM-2026-000153.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000153</p><p class="truncate text-xs text-slate-500">WhatsApp · 5 hours ago</p></div>
+                    <span class="badge bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Classified</span>
+                </a>
+                            <a href="case-HGRM-2026-000152.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000152</p><p class="truncate text-xs text-slate-500">SMS · 5 hours ago</p></div>
+                    <span class="badge bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Classified</span>
+                </a>
+                            <a href="case-HGRM-2026-000151.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000151</p><p class="truncate text-xs text-slate-500">USSD · 5 hours ago</p></div>
+                    <span class="badge bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Classified</span>
+                </a>
+                            <a href="case-HGRM-2026-000058.html" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
+                    <div class="min-w-0 flex-1"><p class="text-sm font-semibold">HGRM-2026-000058</p><p class="truncate text-xs text-slate-500">SMS · 1 week ago</p></div>
+                    <span class="badge bg-teal-500/15 text-teal-600 dark:text-teal-300"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Feedback given</span>
+                </a>
+                    </div>
+    </div>
+
+    <script type="module">
+        const d = {"kpis":{"total":154,"open":115,"under_investigation":54,"awaiting_feedback":25,"overdue":107,"escalated":0,"duplicates":0,"resolution_rate":41.6,"avg_resolution_days":15.8,"satisfaction":0},"by_status":[{"label":"classified","value":36},{"label":"closed","value":11},{"label":"feedback_given","value":28},{"label":"referred","value":15},{"label":"resolved","value":25},{"label":"under_investigation","value":39}],"by_channel":[{"label":"call_centre","value":48},{"label":"mobile","value":23},{"label":"sms","value":25},{"label":"ussd","value":14},{"label":"walk_in","value":23},{"label":"whatsapp","value":21}],"by_kind":[{"label":"claim","value":39},{"label":"compliment","value":5},{"label":"grievance","value":68},{"label":"query","value":23},{"label":"suggestion","value":19}],"by_programme":[{"label":"CSEPWP","value":57},{"label":"SCTP","value":51},{"label":"UBR","value":45},{"label":"Unassigned","value":1}],"by_district":[{"label":"Zomba","value":20,"open_count":12},{"label":"Mulanje","value":20,"open_count":14},{"label":"Ntcheu","value":19,"open_count":13},{"label":"Nsanje","value":18,"open_count":16},{"label":"Mzimba","value":18,"open_count":13},{"label":"Chikwawa","value":17,"open_count":13},{"label":"Neno","value":16,"open_count":13},{"label":"Balaka","value":13,"open_count":10},{"label":"Mwanza","value":11,"open_count":9},{"label":"Unknown","value":1,"open_count":1},{"label":"Machinga","value":1,"open_count":1}],"by_top_types":[{"label":"Unfair targeting \/ exclusion","value":11},{"label":"Suggestion on programme design","value":10},{"label":"Failure to open an account","value":9},{"label":"Eligibility \/ selection criteria","value":9},{"label":"Wrong \/ reduced payment amount","value":8},{"label":"Re-enrolment after exit","value":8},{"label":"Poor service delivery","value":8},{"label":"Grievance (general)","value":8}],"monthly":[{"month":"2026-01","received":3,"resolved":1},{"month":"2026-02","received":13,"resolved":4},{"month":"2026-03","received":16,"resolved":7},{"month":"2026-04","received":16,"resolved":6},{"month":"2026-05","received":18,"resolved":11},{"month":"2026-06","received":8,"resolved":2},{"month":"2026-07","received":16,"resolved":8},{"month":"2026-08","received":14,"resolved":7},{"month":"2026-09","received":15,"resolved":6},{"month":"2026-10","received":14,"resolved":6},{"month":"2026-11","received":14,"resolved":3},{"month":"2026-12","received":7,"resolved":3}]};
+        const lbl = (rows, map = {}) => rows.map(r => map[r.label] ?? String(r.label ?? 'Unknown').replaceAll('_', ' '));
+        hgrmChart(document.getElementById('trend'), 'line', d.monthly.map(m => m.month), [
+            { label: 'Received', data: d.monthly.map(m => m.received) },
+            { label: 'Resolved', data: d.monthly.map(m => m.resolved) },
+        ]);
+        hgrmChart(document.getElementById('status'), 'doughnut', lbl(d.by_status), [{ data: d.by_status.map(r => r.value) }]);
+        hgrmChart(document.getElementById('channel'), 'doughnut', lbl(d.by_channel), [{ data: d.by_channel.map(r => r.value) }]);
+        hgrmChart(document.getElementById('kind'), 'doughnut', lbl(d.by_kind), [{ data: d.by_kind.map(r => r.value) }]);
+        hgrmChart(document.getElementById('district'), 'bar', lbl(d.by_district), [
+            { label: 'Total', data: d.by_district.map(r => r.value) },
+            { label: 'Open', data: d.by_district.map(r => r.open_count) },
+        ]);
+        hgrmChart(document.getElementById('types'), 'bar', lbl(d.by_top_types), [{ label: 'Cases', data: d.by_top_types.map(r => r.value) }], { indexAxis: 'y' });
+    </script>
+        </main>
+        <footer class="px-8 py-4 text-xs text-slate-400">Ministry of Gender, Community Development and Social Welfare · HGRM MIS v2 · <a class="underline" href="help.html">Help</a></footer>
+    </div>
+</div>
+<div id="proto-bar" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;background:#111827;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center">Prototype · sample data, nothing is saved <a href="../index.html" style="color:#6ee7b7">All demos</a></div></body>
+</html>

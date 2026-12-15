@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="idle-minutes" content="120">
+    <meta name="theme-color" content="#070b16">
+    
+    <title>Present a case · HGRM MIS</title>
+    <link rel="preload" as="style" href="build/assets/app-B_pkbJ00.css" /><link rel="preload" as="style" href="build/assets/app-1DTFk8zz.css" /><link rel="modulepreload" as="script" href="build/assets/app-Dx_iUtNv.js" /><link rel="stylesheet" href="build/assets/app-B_pkbJ00.css" /><link rel="stylesheet" href="build/assets/app-1DTFk8zz.css" /><script type="module" src="build/assets/app-Dx_iUtNv.js"></script><script src="proto.js" defer></script></head>
+<body class="h-full bg-slate-50 font-sans text-slate-900 antialiased dark:bg-ink-950 dark:text-slate-100">
+<div x-data="{ open: false }" class="flex min-h-full">
+    <aside :class="open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+           class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-ink-950 bg-[radial-gradient(ellipse_at_top_left,rgba(20,184,138,0.15),transparent_60%)] px-4 py-6 ring-1 ring-white/5 transition-transform">
+        <a href="dashboard.html" class="mb-8 flex items-center gap-3 px-2">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-accent-500 text-lg font-black text-white shadow-lg shadow-brand-500/30">H</span>
+            <span>
+                <span class="block text-sm font-bold text-white">HGRM MIS</span>
+                <span class="block text-[11px] text-slate-400">Harmonised Grievance Redress</span>
+            </span>
+        </a>
+        <nav class="flex-1 space-y-1 overflow-y-auto">
+                                                                    <a href="dashboard.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2 7-7 7 7 2 2M5 10v10h4v-6h6v6h4V10"/></svg>
+                        Dashboard
+                                            </a>
+                                                                                    <a href="cases.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14l-4-2-3 2-3-2-4 2V6a2 2 0 012-2z"/></svg>
+                        Cases
+                                            </a>
+                                                                                    <a href="case-new.html" class="nav-link nav-link-active">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        Present a case
+                                            </a>
+                                                                                    <a href="map.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"/></svg>
+                        Map
+                                            </a>
+                                                                                    <a href="reports.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M4 20h16"/></svg>
+                        Reports
+                                            </a>
+                                                                                    <a href="alerts.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"/></svg>
+                        Alerts
+                                                    <span class="ml-auto rounded-full bg-rose-500 px-2 text-[11px] font-bold text-white">6</span>
+                                            </a>
+                                                </nav>
+        <div class="mt-6 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+            <p class="truncate text-sm font-semibold text-white">Call Centre Supervisor (Grievance Officer)</p>
+            <p class="truncate text-xs text-slate-400">Call Centre Supervisor (Grievance Officer)</p>
+            <div class="mt-3 flex gap-2">
+                <a href="#proto" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Password</a>
+                <a href="security.html" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Security</a>
+                <form id="logout-form" method="POST" action="index.html" class="flex-1">                    <button class="w-full rounded-lg bg-white/5 py-1.5 text-xs text-slate-300 hover:bg-white/10">Sign out</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+    <div x-show="open" @click="open=false" class="fixed inset-0 z-30 bg-black/50 lg:hidden" x-cloak></div>
+
+    <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+        <header class="sticky top-0 z-20 flex items-center gap-4 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur dark:border-white/5 dark:bg-ink-950/80 sm:px-8">
+            <button @click="open=true" class="lg:hidden" aria-label="Open menu">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="min-w-0 flex-1">
+                <h1 class="truncate text-lg font-bold">Present a case</h1>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">Only the description is required. Record whatever the caller can share.</p>            </div>
+            <form action="cases.html" class="hidden md:block">
+                <input name="q" value="" placeholder="Search case no., ML number…" class="input w-72">
+            </form>
+<form method="POST" action="#proto" class="flex overflow-hidden rounded-lg ring-1 ring-slate-300 dark:ring-white/10">                                    <button name="locale" value="en" title="English" class="px-2.5 py-1.5 text-xs font-semibold bg-brand-500 text-white">EN</button>
+                                    <button name="locale" value="ny" title="Chichewa" class="px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5">NY</button>
+                            </form>
+            <button onclick="toggleTheme()" class="btn-secondary !px-3" aria-label="Toggle theme">◐</button>
+        </header>
+        <main class="flex-1 px-4 py-6 sm:px-8">
+                                                                                                                        <form method="POST" action="cases.html" class="grid gap-6 xl:grid-cols-3"
+          x-data="{ district: '', programme: '', anonymous: false,
+                    districts: JSON.parse('[{\u0022id\u0022:16,\u0022tas\u0022:[{\u0022id\u0022:8,\u0022name\u0022:\u0022Amidu\u0022},{\u0022id\u0022:6,\u0022name\u0022:\u0022Kalembo\u0022},{\u0022id\u0022:9,\u0022name\u0022:\u0022Matola\u0022},{\u0022id\u0022:7,\u0022name\u0022:\u0022Nsamala\u0022}]},{\u0022id\u0022:17,\u0022tas\u0022:[]},{\u0022id\u0022:18,\u0022tas\u0022:[{\u0022id\u0022:14,\u0022name\u0022:\u0022Kasisi\u0022},{\u0022id\u0022:15,\u0022name\u0022:\u0022Makhwira\u0022},{\u0022id\u0022:16,\u0022name\u0022:\u0022Maseya\u0022},{\u0022id\u0022:17,\u0022name\u0022:\u0022Ngabu\u0022}]},{\u0022id\u0022:19,\u0022tas\u0022:[]},{\u0022id\u0022:1,\u0022tas\u0022:[]},{\u0022id\u0022:7,\u0022tas\u0022:[]},{\u0022id\u0022:8,\u0022tas\u0022:[]},{\u0022id\u0022:2,\u0022tas\u0022:[]},{\u0022id\u0022:9,\u0022tas\u0022:[]},{\u0022id\u0022:3,\u0022tas\u0022:[]},{\u0022id\u0022:10,\u0022tas\u0022:[]},{\u0022id\u0022:20,\u0022tas\u0022:[]},{\u0022id\u0022:21,\u0022tas\u0022:[]},{\u0022id\u0022:11,\u0022tas\u0022:[]},{\u0022id\u0022:22,\u0022tas\u0022:[{\u0022id\u0022:11,\u0022name\u0022:\u0022Chikumbu\u0022},{\u0022id\u0022:13,\u0022name\u0022:\u0022Juma\u0022},{\u0022id\u0022:10,\u0022name\u0022:\u0022Mabuka\u0022},{\u0022id\u0022:12,\u0022name\u0022:\u0022Nkanda\u0022}]},{\u0022id\u0022:23,\u0022tas\u0022:[{\u0022id\u0022:34,\u0022name\u0022:\u0022Kanduku\u0022},{\u0022id\u0022:35,\u0022name\u0022:\u0022Nthache\u0022}]},{\u0022id\u0022:4,\u0022tas\u0022:[{\u0022id\u0022:28,\u0022name\u0022:\u0022Chindi\u0022},{\u0022id\u0022:27,\u0022name\u0022:\u0022Jaravikuba Munthali\u0022},{\u0022id\u0022:26,\u0022name\u0022:\u0022Mtwalo\u0022},{\u0022id\u0022:29,\u0022name\u0022:\u0022Mzikubola\u0022}]},{\u0022id\u0022:24,\u0022tas\u0022:[{\u0022id\u0022:30,\u0022name\u0022:\u0022Chekucheku\u0022},{\u0022id\u0022:31,\u0022name\u0022:\u0022Dambe\u0022},{\u0022id\u0022:33,\u0022name\u0022:\u0022Mlauli\u0022},{\u0022id\u0022:32,\u0022name\u0022:\u0022Symon\u0022}]},{\u0022id\u0022:5,\u0022tas\u0022:[]},{\u0022id\u0022:12,\u0022tas\u0022:[]},{\u0022id\u0022:25,\u0022tas\u0022:[{\u0022id\u0022:20,\u0022name\u0022:\u0022Malemia\u0022},{\u0022id\u0022:18,\u0022name\u0022:\u0022Mlolo\u0022},{\u0022id\u0022:21,\u0022name\u0022:\u0022Ndamera\u0022},{\u0022id\u0022:19,\u0022name\u0022:\u0022Tengani\u0022}]},{\u0022id\u0022:13,\u0022tas\u0022:[{\u0022id\u0022:23,\u0022name\u0022:\u0022Kwataine\u0022},{\u0022id\u0022:24,\u0022name\u0022:\u0022Masasa\u0022},{\u0022id\u0022:22,\u0022name\u0022:\u0022Njolomole\u0022},{\u0022id\u0022:25,\u0022name\u0022:\u0022Phambala\u0022}]},{\u0022id\u0022:14,\u0022tas\u0022:[]},{\u0022id\u0022:26,\u0022tas\u0022:[]},{\u0022id\u0022:6,\u0022tas\u0022:[]},{\u0022id\u0022:15,\u0022tas\u0022:[]},{\u0022id\u0022:27,\u0022tas\u0022:[]},{\u0022id\u0022:28,\u0022tas\u0022:[{\u0022id\u0022:1,\u0022name\u0022:\u0022Chikowi\u0022},{\u0022id\u0022:2,\u0022name\u0022:\u0022Kuntumanji\u0022},{\u0022id\u0022:5,\u0022name\u0022:\u0022Malemia\u0022},{\u0022id\u0022:4,\u0022name\u0022:\u0022Mlumbe\u0022},{\u0022id\u0022:3,\u0022name\u0022:\u0022Mwambo\u0022}]}]'),
+                    catchment: JSON.parse('[\u00222\u0022]'),
+                    get tas() { return (this.districts.find(d => String(d.id) === String(this.district)) || {tas: []}).tas } }">
+                <input type="hidden" name="client_uuid" value="d49a06c3-566d-4568-b2cf-50ce829432c2">
+        <div class="space-y-6 xl:col-span-2">
+            <section class="card p-6">
+                <h2 class="mb-4 text-sm font-bold">The case</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div><label class="label">Channel</label>
+                        <select name="channel" class="input"><option value="call_centre" >Call centre (toll-free)</option><option value="walk_in" >Walk-in / community</option><option value="email" >Email</option><option value="web" >Web portal</option></select></div>
+                    <div><label class="label">Programme</label>
+                        <select name="programme_id" x-model="programme" class="input"><option value="">Not sure / not stated</option><option value="2">Climate Smart Enhanced Public Works Programme (Mthandizi)</option><option value="5">Cyclone / Emergency Cash Response</option><option value="4">Lean Season Response</option><option value="6">Other social protection programme</option><option value="1">Social Cash Transfer Programme</option><option value="3">Unified Beneficiary Registry</option></select></div>
+                    <div class="sm:col-span-2"><label class="label">Type of case</label>
+                        <select name="case_type_id" class="input"><option value="">Classify later</option>
+                                                            <optgroup label="Claim"><option value="5" >Change of caregiver / recipient</option><option value="1" >Claim (general)</option><option value="4" >Missed verification / registration</option><option value="2" >Payment not received</option><option value="6" >Re-enrolment after exit</option><option value="3" >Wrong / reduced payment amount</option></optgroup>
+                                                            <optgroup label="Compliment"><option value="26" >Compliment</option></optgroup>
+                                                            <optgroup label="Grievance"><option value="18" >Child labour (sensitive)</option><option value="11" >Corruption, bribery or fraud</option><option value="8" >Failure to open an account</option><option value="16" >Gender-based violence (sensitive)</option><option value="7" >Grievance (general)</option><option value="19" >Human rights violation (sensitive)</option><option value="13" >Lack of information</option><option value="14" >Land use restriction / loss of property / access paths</option><option value="12" >Poor service delivery</option><option value="15" >Public works wages or working conditions</option><option value="17" >Sexual exploitation and abuse / harassment (sensitive)</option><option value="9" >Unfair targeting / exclusion</option><option value="10" >Unfair treatment by programme staff</option></optgroup>
+                                                            <optgroup label="Query"><option value="24" >Eligibility / selection criteria</option><option value="25" >Payment schedule / pay point</option><option value="23" >Query (general)</option></optgroup>
+                                                            <optgroup label="Suggestion"><option value="20" >Suggestion (general)</option><option value="22" >Suggestion on payment process</option><option value="21" >Suggestion on programme design</option></optgroup>
+                                                    </select></div>
+                    <div class="sm:col-span-2"><label class="label">Subject</label><input name="subject" value="" maxlength="200" class="input" placeholder="Short summary"></div>
+                    <div class="sm:col-span-2"><label class="label">Description *</label><textarea name="description" rows="5" required class="input" placeholder="What happened, where, when, who is involved"></textarea></div>
+                    <div><label class="label">ML / form number</label><input name="beneficiary_ref" value="" class="input" placeholder="For field tracking"></div>
+                    <div><label class="label">Priority</label>
+                        <select name="priority" class="input"><option value="">Use case type default</option><option value="low" >Low</option><option value="normal" >Normal</option><option value="high" >High</option><option value="critical" >Critical</option></select></div>
+                </div>
+            </section>
+            <section class="card p-6">
+                <h2 class="mb-4 text-sm font-bold">Location</h2>
+                <div class="grid gap-4 sm:grid-cols-3">
+                    <div><label class="label">District</label>
+                        <select name="district_id" x-model="district" class="input"><option value="">Unknown</option><option value="16">Balaka</option><option value="17">Blantyre</option><option value="18">Chikwawa</option><option value="19">Chiradzulu</option><option value="1">Chitipa</option><option value="7">Dedza</option><option value="8">Dowa</option><option value="2">Karonga</option><option value="9">Kasungu</option><option value="3">Likoma</option><option value="10">Lilongwe</option><option value="20">Machinga</option><option value="21">Mangochi</option><option value="11">Mchinji</option><option value="22">Mulanje</option><option value="23">Mwanza</option><option value="4">Mzimba</option><option value="24">Neno</option><option value="5">Nkhata Bay</option><option value="12">Nkhotakota</option><option value="25">Nsanje</option><option value="13">Ntcheu</option><option value="14">Ntchisi</option><option value="26">Phalombe</option><option value="6">Rumphi</option><option value="15">Salima</option><option value="27">Thyolo</option><option value="28">Zomba</option></select></div>
+                    <div><label class="label">Traditional Authority</label>
+                        <select name="traditional_authority_id" class="input"><option value="">–</option><template x-for="t in tas" :key="t.id"><option :value="t.id" x-text="t.name"></option></template></select></div>
+                    <div><label class="label">Group Village Head</label><input name="group_village_head" value="" class="input"></div>
+                    <div><label class="label">Village</label><input name="village" value="" class="input"></div>
+                    <div><label class="label">Ward</label><input name="ward" value="" class="input"></div>
+                    <div x-show="catchment.includes(String(programme))" x-cloak><label class="label">Catchment (CSE-PWP)</label><input name="catchment" value="" class="input"></div>
+                </div>
+            </section>
+        </div>
+        <div class="space-y-6">
+            <section class="card p-6">
+                <h2 class="mb-1 text-sm font-bold">Caller / complainant</h2>
+                <p class="mb-4 text-xs text-slate-500">All optional. Personal details are encrypted.</p>
+                <label class="mb-4 flex items-center gap-2 text-sm"><input type="checkbox" name="complainant[is_anonymous]" value="1" x-model="anonymous"> Caller wishes to stay anonymous</label>
+                <div class="grid gap-4" x-show="!anonymous">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="label">First name</label><input name="complainant[first_name]" value="" class="input"></div>
+                        <div><label class="label">Surname</label><input name="complainant[last_name]" value="" class="input"></div>
+                    </div>
+                    <div><label class="label">Phone</label><input name="complainant[phone]" value="" class="input" placeholder="0999 123 456"></div>
+                    <div><label class="label">National ID</label><input name="complainant[national_id]" value="" class="input"></div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <div><label class="label">Gender</label><select name="complainant[gender]" class="input"><option value="">–</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+                    <div><label class="label">Age group</label><select name="complainant[age_group]" class="input"><option value="">–</option><option value="under_18">Under 18</option><option value="18_35">18–35</option><option value="36_59">36–59</option><option value="60_plus">60+</option></select></div>
+                </div>
+                <div class="mt-4 space-y-2 text-sm">
+                    <label class="flex items-center gap-2"><input type="checkbox" name="complainant[has_disability]" value="1"> Person with disability</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" name="complainant[is_deaf]" value="1"> Deaf / prefers SMS</label>
+                    <div><label class="label mt-2">Language</label><select name="complainant[preferred_language]" class="input"><option value="ny">Chichewa</option><option value="en">English</option></select></div>
+                </div>
+            </section>
+            <button class="btn-primary w-full py-3">Register case</button>
+        </div>
+    </form>
+        </main>
+        <footer class="px-8 py-4 text-xs text-slate-400">Ministry of Gender, Community Development and Social Welfare · HGRM MIS v2 · <a class="underline" href="help.html">Help</a></footer>
+    </div>
+</div>
+<div id="proto-bar" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;background:#111827;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center">Prototype · sample data, nothing is saved <a href="../index.html" style="color:#6ee7b7">All demos</a></div></body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="idle-minutes" content="120">
+    <meta name="theme-color" content="#070b16">
+    
+    <title>Reports · HGRM MIS</title>
+    <link rel="preload" as="style" href="build/assets/app-B_pkbJ00.css" /><link rel="preload" as="style" href="build/assets/app-1DTFk8zz.css" /><link rel="modulepreload" as="script" href="build/assets/app-Dx_iUtNv.js" /><link rel="stylesheet" href="build/assets/app-B_pkbJ00.css" /><link rel="stylesheet" href="build/assets/app-1DTFk8zz.css" /><script type="module" src="build/assets/app-Dx_iUtNv.js"></script><script src="proto.js" defer></script></head>
+<body class="h-full bg-slate-50 font-sans text-slate-900 antialiased dark:bg-ink-950 dark:text-slate-100">
+<div x-data="{ open: false }" class="flex min-h-full">
+    <aside :class="open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+           class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-ink-950 bg-[radial-gradient(ellipse_at_top_left,rgba(20,184,138,0.15),transparent_60%)] px-4 py-6 ring-1 ring-white/5 transition-transform">
+        <a href="dashboard.html" class="mb-8 flex items-center gap-3 px-2">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-accent-500 text-lg font-black text-white shadow-lg shadow-brand-500/30">H</span>
+            <span>
+                <span class="block text-sm font-bold text-white">HGRM MIS</span>
+                <span class="block text-[11px] text-slate-400">Harmonised Grievance Redress</span>
+            </span>
+        </a>
+        <nav class="flex-1 space-y-1 overflow-y-auto">
+                                                                    <a href="dashboard.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2 7-7 7 7 2 2M5 10v10h4v-6h6v6h4V10"/></svg>
+                        Dashboard
+                                            </a>
+                                                                                    <a href="cases.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14l-4-2-3 2-3-2-4 2V6a2 2 0 012-2z"/></svg>
+                        Cases
+                                            </a>
+                                                                                    <a href="case-new.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        Present a case
+                                            </a>
+                                                                                    <a href="map.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7"/></svg>
+                        Map
+                                            </a>
+                                                                                    <a href="reports.html" class="nav-link nav-link-active">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M4 20h16"/></svg>
+                        Reports
+                                            </a>
+                                                                                    <a href="alerts.html" class="nav-link ">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"/></svg>
+                        Alerts
+                                                    <span class="ml-auto rounded-full bg-rose-500 px-2 text-[11px] font-bold text-white">6</span>
+                                            </a>
+                                                </nav>
+        <div class="mt-6 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+            <p class="truncate text-sm font-semibold text-white">Call Centre Supervisor (Grievance Officer)</p>
+            <p class="truncate text-xs text-slate-400">Call Centre Supervisor (Grievance Officer)</p>
+            <div class="mt-3 flex gap-2">
+                <a href="#proto" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Password</a>
+                <a href="security.html" class="flex-1 rounded-lg bg-white/5 py-1.5 text-center text-xs text-slate-300 hover:bg-white/10">Security</a>
+                <form id="logout-form" method="POST" action="index.html" class="flex-1">                    <button class="w-full rounded-lg bg-white/5 py-1.5 text-xs text-slate-300 hover:bg-white/10">Sign out</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+    <div x-show="open" @click="open=false" class="fixed inset-0 z-30 bg-black/50 lg:hidden" x-cloak></div>
+
+    <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+        <header class="sticky top-0 z-20 flex items-center gap-4 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur dark:border-white/5 dark:bg-ink-950/80 sm:px-8">
+            <button @click="open=true" class="lg:hidden" aria-label="Open menu">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="min-w-0 flex-1">
+                <h1 class="truncate text-lg font-bold">Reports</h1>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">Aggregate figures only — no personal data</p>            </div>
+            <form action="cases.html" class="hidden md:block">
+                <input name="q" value="" placeholder="Search case no., ML number…" class="input w-72">
+            </form>
+<form method="POST" action="#proto" class="flex overflow-hidden rounded-lg ring-1 ring-slate-300 dark:ring-white/10">                                    <button name="locale" value="en" title="English" class="px-2.5 py-1.5 text-xs font-semibold bg-brand-500 text-white">EN</button>
+                                    <button name="locale" value="ny" title="Chichewa" class="px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5">NY</button>
+                            </form>
+            <button onclick="toggleTheme()" class="btn-secondary !px-3" aria-label="Toggle theme">◐</button>
+        </header>
+        <main class="flex-1 px-4 py-6 sm:px-8">
+                                                                                                                        <form class="card mb-6 flex flex-wrap items-end gap-3 p-4 print:hidden">
+        <div><label class="label">Programme</label><select name="programme_id" class="input w-48"><option value="">All</option><option value="2" >CSEPWP</option><option value="5" >CYCLONE</option><option value="4" >LEAN</option><option value="6" >OTHER</option><option value="1" >SCTP</option><option value="3" >UBR</option></select></div>
+        <div><label class="label">District</label><select name="district_id" class="input w-48"><option value="">All</option><option value="16" >Balaka</option><option value="17" >Blantyre</option><option value="18" >Chikwawa</option><option value="19" >Chiradzulu</option><option value="1" >Chitipa</option><option value="7" >Dedza</option><option value="8" >Dowa</option><option value="2" >Karonga</option><option value="9" >Kasungu</option><option value="3" >Likoma</option><option value="10" >Lilongwe</option><option value="20" >Machinga</option><option value="21" >Mangochi</option><option value="11" >Mchinji</option><option value="22" >Mulanje</option><option value="23" >Mwanza</option><option value="4" >Mzimba</option><option value="24" >Neno</option><option value="5" >Nkhata Bay</option><option value="12" >Nkhotakota</option><option value="25" >Nsanje</option><option value="13" >Ntcheu</option><option value="14" >Ntchisi</option><option value="26" >Phalombe</option><option value="6" >Rumphi</option><option value="15" >Salima</option><option value="27" >Thyolo</option><option value="28" >Zomba</option></select></div>
+        <div><label class="label">Kind</label><select name="kind" class="input w-40"><option value="">All</option><option value="claim" >Claim</option><option value="grievance" >Grievance</option><option value="suggestion" >Suggestion</option><option value="query" >Query</option><option value="compliment" >Compliment</option></select></div>
+        <div><label class="label">From</label><input type="date" name="from" value="" class="input"></div>
+        <div><label class="label">To</label><input type="date" name="to" value="" class="input"></div>
+        <button class="btn-primary">Run</button>
+        <a href="#proto" class="btn-secondary">Export CSV (Excel)</a>
+        <a href="report.pdf" class="btn-secondary">Download PDF</a>
+        <a href="reports-custom.html" class="btn-secondary">Custom reports</a>
+    </form>
+
+    <div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
+        <a  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-brand-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Received</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">154</p>
+    </a>
+        <a  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-accent-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Open</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">115</p>
+    </a>
+        <a  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-sky-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Resolution rate</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">41.6%</p>
+    </a>
+        <a  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-amber-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Avg. days to resolve</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">15.8</p>
+    </a>
+        <a  class="card relative block overflow-hidden p-5 transition hover:-translate-y-0.5">
+    <div class="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br from-rose-500/20 to-transparent blur-2xl"></div>
+    <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Escalated</p>
+    <p class="mt-2 text-3xl font-black tracking-tight">0</p>
+    </a>
+    </div>
+
+    <div class="card mb-6 p-5"><h3 class="mb-3 text-sm font-bold">Monthly received vs resolved</h3><div class="h-64"><canvas id="monthly"></canvas></div></div>
+
+    <div class="card overflow-x-auto">
+        <h3 class="px-5 pt-5 text-sm font-bold">District performance (benchmark)</h3>
+        <table class="mt-3 min-w-full divide-y divide-slate-200 dark:divide-white/5">
+            <thead><tr><th class="table-th">District</th><th class="table-th">Received</th><th class="table-th">Open</th><th class="table-th">Resolved</th><th class="table-th">Overdue</th><th class="table-th">Escalated</th><th class="table-th">Resolution rate</th><th class="table-th">Avg days</th></tr></thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                            <tr>
+                    <td class="table-td font-semibold">Zomba</td><td class="table-td">20</td><td class="table-td">12</td>
+                    <td class="table-td">9</td><td class="table-td text-rose-500">11</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 45%"></div></div>45%</div></td>
+                    <td class="table-td">18</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Mulanje</td><td class="table-td">20</td><td class="table-td">14</td>
+                    <td class="table-td">10</td><td class="table-td text-rose-500">14</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 50%"></div></div>50%</div></td>
+                    <td class="table-td">14.2</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Ntcheu</td><td class="table-td">19</td><td class="table-td">13</td>
+                    <td class="table-td">10</td><td class="table-td text-rose-500">13</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 52.6%"></div></div>52.6%</div></td>
+                    <td class="table-td">15.8</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Nsanje</td><td class="table-td">18</td><td class="table-td">16</td>
+                    <td class="table-td">7</td><td class="table-td text-rose-500">15</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 38.9%"></div></div>38.9%</div></td>
+                    <td class="table-td">12.7</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Mzimba</td><td class="table-td">18</td><td class="table-td">13</td>
+                    <td class="table-td">11</td><td class="table-td text-rose-500">11</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 61.1%"></div></div>61.1%</div></td>
+                    <td class="table-td">15.8</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Chikwawa</td><td class="table-td">17</td><td class="table-td">13</td>
+                    <td class="table-td">4</td><td class="table-td text-rose-500">12</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 23.5%"></div></div>23.5%</div></td>
+                    <td class="table-td">20</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Neno</td><td class="table-td">16</td><td class="table-td">13</td>
+                    <td class="table-td">5</td><td class="table-td text-rose-500">12</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 31.3%"></div></div>31.3%</div></td>
+                    <td class="table-td">13.4</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Balaka</td><td class="table-td">13</td><td class="table-td">10</td>
+                    <td class="table-td">4</td><td class="table-td text-rose-500">10</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 30.8%"></div></div>30.8%</div></td>
+                    <td class="table-td">13.5</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Mwanza</td><td class="table-td">11</td><td class="table-td">9</td>
+                    <td class="table-td">4</td><td class="table-td text-rose-500">9</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 36.4%"></div></div>36.4%</div></td>
+                    <td class="table-td">20.8</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Unknown</td><td class="table-td">1</td><td class="table-td">1</td>
+                    <td class="table-td">0</td><td class="table-td ">0</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 0%"></div></div>0%</div></td>
+                    <td class="table-td">0</td>
+                </tr>
+                            <tr>
+                    <td class="table-td font-semibold">Machinga</td><td class="table-td">1</td><td class="table-td">1</td>
+                    <td class="table-td">0</td><td class="table-td ">0</td><td class="table-td">0</td>
+                    <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: 0%"></div></div>0%</div></td>
+                    <td class="table-td">0</td>
+                </tr>
+                        </tbody>
+        </table>
+    </div>
+    <script type="module">
+        const m = [{"month":"2026-01","received":3,"resolved":1},{"month":"2026-02","received":13,"resolved":4},{"month":"2026-03","received":16,"resolved":7},{"month":"2026-04","received":16,"resolved":6},{"month":"2026-05","received":18,"resolved":11},{"month":"2026-06","received":8,"resolved":2},{"month":"2026-07","received":16,"resolved":8},{"month":"2026-08","received":14,"resolved":7},{"month":"2026-09","received":15,"resolved":6},{"month":"2026-10","received":14,"resolved":6},{"month":"2026-11","received":14,"resolved":3},{"month":"2026-12","received":7,"resolved":3}];
+        hgrmChart(document.getElementById('monthly'), 'bar', m.map(x => x.month), [{ label: 'Received', data: m.map(x => x.received) }, { label: 'Resolved', data: m.map(x => x.resolved) }]);
+    </script>
+        </main>
+        <footer class="px-8 py-4 text-xs text-slate-400">Ministry of Gender, Community Development and Social Welfare · HGRM MIS v2 · <a class="underline" href="help.html">Help</a></footer>
+    </div>
+</div>
+<div id="proto-bar" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;background:#111827;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center">Prototype · sample data, nothing is saved <a href="../index.html" style="color:#6ee7b7">All demos</a></div></body>
+</html>

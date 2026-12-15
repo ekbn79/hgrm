@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HGRM MIS prototype</title>
+<meta name="claude:search" content="Clickable prototype of the HGRM grievance redress system for social protection programmes. Open the staff portal with dashboards, cases, a map and reports, try the wallet-style mobile field app with alerts inside a phone frame, and simulate USSD, SMS and WhatsApp complaints. Dark start page with three entry points and sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b16;--ink:#e5e7eb;--mut:#94a3b8;--acc:#34d399;--vio:#818cf8;--line:#1e293b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 620px at 0% -10%,#0f3d34 0,transparent 60%),radial-gradient(900px 600px at 100% 10%,#29205f 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:40px 0 30px}
+.logo{display:flex;gap:12px;align-items:center;font-weight:700}
+.logo span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;background:linear-gradient(135deg,#10b981,#6366f1);color:#fff}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:22px 0 14px;font-weight:800;letter-spacing:-.02em}
+.lead{color:#cbd5e1;font-size:17px;max-width:60ch;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid #ffffff22;color:#fff;background:#ffffff0d}
+.btn.p{background:linear-gradient(135deg,#10b981,#6366f1);border:0}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+.device{justify-self:center;width:min(360px,100%);aspect-ratio:9/19;border-radius:46px;padding:12px;background:linear-gradient(160deg,#1f2937,#0b1020);box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 1px #334155}
+.device iframe{width:100%;height:100%;border:0;border-radius:36px;background:#0b1020}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:10px 0 30px}
+.card{border-radius:22px;padding:22px;background:linear-gradient(180deg,#0f172acc,#0b1222cc);border:1px solid #ffffff14;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.card:hover{border-color:#34d39966}
+.card h2{margin:0;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card ul{margin:4px 0 0;padding-left:18px;color:#cbd5e1;font-size:14.5px}
+.card b{color:var(--acc);margin-top:auto;font-weight:700}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#34d3991a;color:var(--acc)}
+.tag.v{background:#818cf81f;color:var(--vio)}.tag.a{background:#fbbf241a;color:#fbbf24}
+.flow{border-top:1px solid #ffffff12;padding:28px 0 40px}
+.flow h2{font-size:22px;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.steps li{padding:14px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff10;font-size:14.5px}
+.steps strong{display:block;color:#fff;margin-bottom:4px}
+footer{color:var(--mut);font-size:13px;padding:0 0 30px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="logo"><span>H</span>HGRM MIS · Harmonised Grievance Redress</div>
+      <h1>Every complaint heard, tracked and closed.</h1>
+      <p class="lead">A clickable prototype of the modernised system for Malawi's social protection programmes. Citizens complain by USSD, SMS, WhatsApp, the toll-free line or in person. Officers handle each case in the web portal and the field app until it's resolved.</p>
+      <div class="btns">
+        <a class="btn p" href="portal/index.html">Open the staff portal</a>
+        <a class="btn" href="channels/index.html">Try USSD, SMS and WhatsApp</a>
+        <a class="btn" href="app/index.html">Mobile app full screen</a>
+      </div>
+      <p class="note">All data is made-up sample data and nothing is saved. In the portal, just press Sign in: sample details are filled in. In the app, tap "Explore with sample data".</p>
+    </div>
+    <div class="device"><iframe src="app/index.html" title="HGRM Field mobile app"></iframe></div>
+  </section>
+
+  <section class="cards">
+    <a class="card" href="portal/index.html">
+      <span class="tag">Web portal</span>
+      <h2>Staff portal</h2>
+      <p>Seen as a call-centre supervisor, with sample cases across all 28 districts.</p>
+      <ul><li>Dashboard with trends and status mix</li><li>Case list and full case files</li><li>Map, reports, custom report and PDF</li><li>Alerts and administration screens</li></ul>
+      <b>Open portal</b>
+    </a>
+    <a class="card" href="app/index.html">
+      <span class="tag v">Android app</span>
+      <h2>Field officer app</h2>
+      <p>A wallet-style app that works offline and syncs when it's back online.</p>
+      <ul><li>Open-cases balance and a trend chart</li><li>Alerts feed with badges and banners</li><li>Cases, actions and new case capture</li></ul>
+      <b>Open app</b>
+    </a>
+    <a class="card" href="channels/index.html">
+      <span class="tag a">No internet needed</span>
+      <h2>Citizen channels</h2>
+      <p>The same menus as the live system, in English and Chichewa.</p>
+      <ul><li>USSD menu on a feature phone</li><li>Two-way SMS, including one-message reports</li><li>WhatsApp chatbot with case status</li></ul>
+      <b>Open simulators</b>
+    </a>
+  </section>
+
+  <section class="flow">
+    <h2>How a case moves</h2>
+    <ol class="steps">
+      <li><strong>1. Received</strong>By any channel, with a case number sent back by SMS.</li>
+      <li><strong>2. Classified</strong>The supervisor sets the type and priority and checks for duplicates.</li>
+      <li><strong>3. Referred</strong>Sent to the district or programme officer, who gets an alert.</li>
+      <li><strong>4. Resolved</strong>Investigated, actions logged, and the resolution recorded.</li>
+      <li><strong>5. Closed</strong>The citizen is told the outcome and can rate the service or appeal.</li>
+    </ol>
+  </section>
+  <footer>Prototype built from the HGRM MIS code. Source: <a href="https://github.com/ekbn79/hgrm">github.com/ekbn79/hgrm</a>. Android app: <a href="https://github.com/ekbn79/hgrm/releases/latest">latest APK</a>.</footer>
+</div>
+</body>
+</html>
