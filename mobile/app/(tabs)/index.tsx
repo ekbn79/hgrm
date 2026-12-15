@@ -3,11 +3,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useMemo } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { BellButton } from '../../src/components/BellButton';
 import { CaseRow } from '../../src/components/CaseRow';
 import { Sparkline } from '../../src/components/Sparkline';
 import { Card, Screen, s } from '../../src/components/ui';
 import { useAuth } from '../../src/lib/auth';
-import { useCases, useKv, useSync } from '../../src/lib/hooks';
+import { alertStyle } from '../../src/components/alertStyle';
+import { ACTION_EVENTS } from '../../src/lib/alerts';
+import { useAlerts, useCases, useKv, useSync } from '../../src/lib/hooks';
 import { syncNow } from '../../src/lib/sync';
 import type { Dashboard } from '../../src/lib/types';
 import { colors, gradients } from '../../src/theme';
@@ -30,6 +33,8 @@ export default function Home() {
   const [cases] = useCases();
   const [dash] = useKv<Dashboard>('dashboard');
   const sync = useSync();
+  const { alerts } = useAlerts();
+  const attention = alerts.filter((a) => !a.read && ACTION_EVENTS.includes(a.event)).slice(0, 2);
   const { width } = useWindowDimensions();
 
   // Figures come from the server dashboard when available, else from the locally cached cases (FRQ038)
@@ -56,9 +61,12 @@ export default function Home() {
             <Text style={s.muted}>{hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}</Text>
             <Text style={{ color: colors.text, fontSize: 22, fontWeight: '800' }}>{user?.name?.split(' ')[0]}</Text>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, backgroundColor: (sync.online && !offline ? colors.brand : colors.amber) + '22' }}>
-            <View style={{ width: 7, height: 7, borderRadius: 9, backgroundColor: sync.online && !offline ? colors.brand : colors.amber }} />
-            <Text style={{ color: sync.online && !offline ? colors.brandHi : colors.amber, fontSize: 12, fontWeight: '700' }}>{sync.syncing ? 'Syncing…' : sync.online && !offline ? 'Online' : 'Offline'}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, backgroundColor: (sync.online && !offline ? colors.brand : colors.amber) + '22' }}>
+              <View style={{ width: 7, height: 7, borderRadius: 9, backgroundColor: sync.online && !offline ? colors.brand : colors.amber }} />
+              <Text style={{ color: sync.online && !offline ? colors.brandHi : colors.amber, fontSize: 12, fontWeight: '700' }}>{sync.syncing ? 'Syncing…' : sync.online && !offline ? 'Online' : 'Offline'}</Text>
+            </View>
+            <BellButton />
           </View>
         </View>
 
@@ -83,6 +91,22 @@ export default function Home() {
           <QuickAction icon="search" label="Investigate" tint={colors.amber} onPress={() => router.push({ pathname: '/cases', params: { filter: 'investigating' } })} />
           <QuickAction icon="sync" label={sync.pending ? `Sync (${sync.pending})` : 'Sync'} tint={colors.accentHi} onPress={syncNow} />
         </View>
+
+        {attention.length ? (
+          <View style={{ marginBottom: 22 }}>
+            <Text style={[s.h2, { marginBottom: 10 }]}>Needs your attention</Text>
+            {attention.map((a) => {
+              const [icon, tint] = alertStyle(a.event);
+              return (
+                <Pressable key={a.id} onPress={() => router.push({ pathname: '/case/[ref]', params: { ref: a.case_reference } })} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 8, borderRadius: 20, backgroundColor: tint + '14', borderWidth: 1, borderColor: tint + '40' }}>
+                  <Ionicons name={icon} size={20} color={tint} />
+                  <Text style={{ flex: 1, color: colors.text, fontWeight: '600' }} numberOfLines={2}>{a.message}</Text>
+                  <Ionicons name="chevron-forward" size={16} color={colors.faint} />
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
 
         <View style={{ flexDirection: 'row', gap: 12, marginBottom: 22 }}>
           {[

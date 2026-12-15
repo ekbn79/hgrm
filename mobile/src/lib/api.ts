@@ -1,5 +1,6 @@
 import * as SecureStore from './secure';
-import { API_URL } from './config';
+import { apiUrl } from './config';
+import { demoApi, isDemo } from './demo';
 
 const TOKEN_KEY = 'hgrm.token';
 
@@ -19,11 +20,12 @@ export const tokenStore = {
 };
 
 export async function api<T = any>(path: string, init: { method?: string; body?: unknown; timeoutMs?: number } = {}): Promise<T> {
+  if (isDemo()) return (await demoApi(path, init)) as T;
   const token = await tokenStore.get();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), init.timeoutMs ?? 20000);
   try {
-    const res = await fetch(`${API_URL}/api/v1${path}`, {
+    const res = await fetch(`${apiUrl()}/api/v1${path}`, {
       method: init.method ?? (init.body ? 'POST' : 'GET'),
       headers: {
         Accept: 'application/json',

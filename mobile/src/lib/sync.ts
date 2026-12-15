@@ -1,7 +1,9 @@
 import NetInfo from '@react-native-community/netinfo';
 import { api, tokenStore } from './api';
-import { API_URL } from './config';
+import { apiUrl } from './config';
 import { caseStore, kv, outbox } from './db';
+import { isDemo } from './demo';
+import { storeFeed } from './alerts';
 import type { GrmCase, Lookups } from './types';
 
 type SyncState = { syncing: boolean; online: boolean; lastSync: string | null; pending: number; failed: number; error: string | null };
@@ -77,7 +79,7 @@ export async function syncNow(): Promise<void> {
       /* role without dashboard permission */
     }
     try {
-      await kv.set('notifications', await api('/notifications'));
+      await storeFeed(await api('/notifications'));
     } catch {
       /* ignore */
     }
@@ -94,12 +96,13 @@ export async function syncNow(): Promise<void> {
 
 /** Photos captured offline are uploaded once their case exists on the server (FRQ040). */
 async function uploadAttachments(reference: string, uris: string[]) {
+  if (isDemo()) return;
   const token = await tokenStore.get();
   for (const uri of uris) {
     const form = new FormData();
     form.append('file', { uri, name: uri.split('/').pop() ?? 'photo.jpg', type: 'image/jpeg' } as any);
     try {
-      await fetch(`${API_URL}/api/v1/cases/${reference}/attachments`, { method: 'POST', headers: { Accept: 'application/json', Authorization: `Bearer ${token}` }, body: form });
+      await fetch(`${apiUrl()}/api/v1/cases/${reference}/attachments`, { method: 'POST', headers: { Accept: 'application/json', Authorization: `Bearer ${token}` }, body: form });
     } catch {
       /* the case is saved; a failed photo upload should not block sync */
     }
