@@ -1,7 +1,8 @@
 name: Android APK
 
 # Builds an installable APK of the field app on GitHub's runners (which have the Android SDK).
-# Download it from the run's "Artifacts" section. Set the repository variable HGRM_API_URL to bake in
+# Download it from the run's "Artifacts" section, or from the repository's Releases page
+# (each build is published as a release named "Field app build N"; builds from main are marked latest). Set the repository variable HGRM_API_URL to bake in
 # your server address; otherwise users type it on the sign-in screen (or explore with sample data).
 on:
   push:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # to publish the APK as a release asset
 
 concurrency:
   group: android-${{ github.ref }}
@@ -54,3 +55,13 @@ jobs:
           name: hgrm-field-apk
           path: mobile/dist/*.apk
           retention-days: 30
+      - name: Publish the APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="field-app-build-${GITHUB_RUN_NUMBER}"
+          flags="--prerelease"
+          [ "$GITHUB_REF" = "refs/heads/main" ] && flags="--latest"
+          gh release create "$tag" dist/*.apk --target "$GITHUB_SHA" $flags \
+            --title "Field app build ${GITHUB_RUN_NUMBER}" \
+            --notes "Android APK of the HGRM field app from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Install: open the file on the phone and allow installing from this source."
