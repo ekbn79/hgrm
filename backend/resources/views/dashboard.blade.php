@@ -1,13 +1,13 @@
-<x-layouts.app title="Dashboard" subtitle="Live overview of grievances across programmes and districts">
+<x-layouts.app title="{{ __('Dashboard') }}" subtitle="{{ __('Live overview of grievances across programmes and districts') }}">
     @php $k = $data['kpis']; @endphp
     <form class="mb-6 flex flex-wrap items-end gap-3">
-        <div><label class="label">Programme</label>
-            <select name="programme_id" class="input w-44"><option value="">All</option>@foreach($programmes as $p)<option value="{{ $p->id }}" @selected(($filters['programme_id'] ?? '') == $p->id)>{{ $p->code }}</option>@endforeach</select></div>
-        <div><label class="label">District</label>
-            <select name="district_id" class="input w-44"><option value="">All</option>@foreach($districts as $d)<option value="{{ $d->id }}" @selected(($filters['district_id'] ?? '') == $d->id)>{{ $d->name }}</option>@endforeach</select></div>
-        <div><label class="label">From</label><input type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="input"></div>
-        <div><label class="label">To</label><input type="date" name="to" value="{{ $filters['to'] ?? '' }}" class="input"></div>
-        <button class="btn-secondary">Apply</button>
+        <div><label class="label">{{ __('Programme') }}</label>
+            <select name="programme_id" class="input w-44"><option value="">{{ __('All') }}</option>@foreach($programmes as $p)<option value="{{ $p->id }}" @selected(($filters['programme_id'] ?? '') == $p->id)>{{ $p->code }}</option>@endforeach</select></div>
+        <div><label class="label">{{ __('District') }}</label>
+            <select name="district_id" class="input w-44"><option value="">{{ __('All') }}</option>@foreach($districts as $d)<option value="{{ $d->id }}" @selected(($filters['district_id'] ?? '') == $d->id)>{{ $d->name }}</option>@endforeach</select></div>
+        <div><label class="label">{{ __('From') }}</label><input type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="input"></div>
+        <div><label class="label">{{ __('To') }}</label><input type="date" name="to" value="{{ $filters['to'] ?? '' }}" class="input"></div>
+        <button class="btn-secondary">{{ __('Apply') }}</button>
     </form>
 
     <div class="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-6 text-white ring-1 ring-white/10">
@@ -15,7 +15,7 @@
         <div class="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-brand-500/25 blur-3xl"></div>
         <div class="relative grid gap-6 md:grid-cols-[1.2fr_2fr]">
             <div>
-                <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Open cases</p>
+                <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase">{{ __('Open cases') }}</p>
                 <p class="mt-2 text-6xl font-black tracking-tight">{{ number_format($k['open']) }}</p>
                 <p class="mt-2 text-sm text-slate-400">of {{ number_format($k['total']) }} received · <span class="text-brand-400">{{ $k['resolution_rate'] }}% resolved</span></p>
                 <div class="mt-5 flex gap-2">
@@ -37,31 +37,31 @@
     </div>
 
     <div class="mb-6 grid gap-4 lg:grid-cols-3">
-        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">By status</h3><div class="h-56"><canvas id="status"></canvas></div></div>
-        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">By channel</h3><div class="h-56"><canvas id="channel"></canvas></div></div>
-        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">By kind</h3><div class="h-56"><canvas id="kind"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">{{ __('By status') }}</h3><div class="h-56"><canvas id="status"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">{{ __('By channel') }}</h3><div class="h-56"><canvas id="channel"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">{{ __('By kind') }}</h3><div class="h-56"><canvas id="kind"></canvas></div></div>
     </div>
 
     <div class="mb-6 grid gap-4 lg:grid-cols-2">
-        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">Cases by district</h3><div class="h-72"><canvas id="district"></canvas></div></div>
-        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">Top case types</h3><div class="h-72"><canvas id="types"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">{{ __('Cases by district') }}</h3><div class="h-72"><canvas id="district"></canvas></div></div>
+        <div class="card p-5"><h3 class="mb-3 text-sm font-bold">{{ __('Top case types') }}</h3><div class="h-72"><canvas id="types"></canvas></div></div>
     </div>
 
     <div class="grid gap-4 lg:grid-cols-2">
         <div class="card overflow-hidden">
-            <h3 class="border-b border-slate-200/70 px-5 py-4 text-sm font-bold dark:border-white/5">Needs attention</h3>
+            <h3 class="border-b border-slate-200/70 px-5 py-4 text-sm font-bold dark:border-white/5">{{ __('Needs attention') }}</h3>
             @forelse($attention as $c)
                 <a href="{{ route('cases.show', $c) }}" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
                     <div class="min-w-0 flex-1"><p class="text-sm font-semibold">{{ $c->reference }}</p><p class="truncate text-xs text-slate-500">{{ $c->caseType?->name ?? 'Unclassified' }} · {{ $c->district?->name ?? '–' }}</p></div>
                     <x-priority-badge :priority="$c->priority" />
-                    @if($c->isOverdue())<span class="badge bg-rose-500/15 text-rose-500">Overdue</span>@endif
+                    @if($c->isOverdue())<span class="badge bg-rose-500/15 text-rose-500">{{ __('Overdue') }}</span>@endif
                 </a>
             @empty
                 <p class="px-5 py-6 text-sm text-slate-500">Nothing overdue or high priority. 🎉</p>
             @endforelse
         </div>
         <div class="card overflow-hidden">
-            <h3 class="border-b border-slate-200/70 px-5 py-4 text-sm font-bold dark:border-white/5">Latest cases</h3>
+            <h3 class="border-b border-slate-200/70 px-5 py-4 text-sm font-bold dark:border-white/5">{{ __('Latest cases') }}</h3>
             @foreach($recent as $c)
                 <a href="{{ route('cases.show', $c) }}" class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 hover:bg-slate-50 dark:border-white/5 dark:hover:bg-white/5">
                     <div class="min-w-0 flex-1"><p class="text-sm font-semibold">{{ $c->reference }}</p><p class="truncate text-xs text-slate-500">{{ $c->channel->label() }} · {{ $c->created_at->diffForHumans() }}</p></div>

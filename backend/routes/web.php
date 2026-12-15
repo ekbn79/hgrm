@@ -8,7 +8,17 @@ use App\Http\Controllers\Web\MapController;
 use App\Http\Controllers\Web\NotificationController;
 use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\SecurityController;
+use App\Http\Middleware\SetLocale;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::post('locale', function (Request $request) {
+    $locale = $request->validate(['locale' => ['required', 'in:'.implode(',', array_keys(SetLocale::LOCALES))]])['locale'];
+    $request->session()->put('locale', $locale);
+    $request->user()?->forceFill(['locale' => $locale])->save();
+
+    return back();
+})->name('locale');
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
