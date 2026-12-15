@@ -24,7 +24,7 @@ class MapController extends Controller
         $user = $request->user();
         $open = CaseStatus::open();
 
-        $counts = CaseQuery::for($user, $filters)
+        $counts = CaseQuery::for($user, $filters, true)
             ->select('district_id', DB::raw('count(*) as total'))
             ->selectRaw('sum(case when status in ('.implode(',', array_fill(0, count($open), '?')).') then 1 else 0 end) as open_count', $open)
             ->selectRaw('sum(case when due_at < ? and status in ('.implode(',', array_fill(0, count($open), '?')).') then 1 else 0 end) as overdue', [now(), ...$open])

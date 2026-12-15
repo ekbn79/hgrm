@@ -8,7 +8,8 @@
         <div><label class="label">To</label><input type="date" name="to" value="{{ $filters['to'] ?? '' }}" class="input"></div>
         <button class="btn-primary">Run</button>
         <a href="{{ route('reports.export', $filters) }}" class="btn-secondary">Export CSV (Excel)</a>
-        <button type="button" onclick="window.print()" class="btn-secondary">Print / save PDF</button>
+        <a href="{{ route('reports.pdf', $filters) }}" class="btn-secondary">Download PDF</a>
+        <a href="{{ route('reports.custom') }}" class="btn-secondary">Custom reports</a>
     </form>
 
     <div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
@@ -28,7 +29,7 @@
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
             @foreach($districtPerformance as $r)
                 <tr>
-                    <td class="table-td font-semibold">{{ $r->district }}</td><td class="table-td">{{ $r->received }}</td><td class="table-td">{{ $r->open }}</td>
+                    <td class="table-td font-semibold">{{ $r->label }}</td><td class="table-td">{{ $r->received }}</td><td class="table-td">{{ $r->open }}</td>
                     <td class="table-td">{{ $r->resolved }}</td><td class="table-td {{ $r->overdue ? 'text-rose-500' : '' }}">{{ $r->overdue }}</td><td class="table-td">{{ $r->escalated }}</td>
                     <td class="table-td"><div class="flex items-center gap-2"><div class="h-1.5 w-24 rounded-full bg-slate-200 dark:bg-white/10"><div class="h-1.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" style="width: {{ min(100, $r->rate) }}%"></div></div>{{ $r->rate }}%</div></td>
                     <td class="table-td">{{ $r->avg_days }}</td>

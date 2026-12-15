@@ -49,6 +49,11 @@ Route::middleware('auth')->group(function () {
     Route::middleware('permission:reports.view')->group(function () {
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
+        Route::get('reports/pdf', [ReportController::class, 'pdf'])->name('reports.pdf');
+        Route::get('reports/custom', [ReportController::class, 'custom'])->name('reports.custom');
+        Route::post('reports/saved', [ReportController::class, 'store'])->name('reports.saved.store');
+        Route::get('reports/saved/{report}', [ReportController::class, 'show'])->name('reports.saved.show');
+        Route::delete('reports/saved/{report}', [ReportController::class, 'destroy'])->name('reports.saved.destroy');
     });
 
     Route::prefix('admin')->name('admin.')->group(function () {

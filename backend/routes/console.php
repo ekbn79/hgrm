@@ -5,14 +5,18 @@ use App\Models\ChannelSession;
 use App\Models\District;
 use App\Models\GrmCase;
 use App\Models\Programme;
+use App\Models\SavedReport;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\CaseWorkflow;
 use App\Services\Notifications\Notifier;
+use App\Services\ReportBuilder;
+use App\Services\ReportPdf;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schedule;
+use Illuminate\Support\Str;
 
 /*
 | Scheduled jobs. Run `php artisan schedule:work` (Docker "scheduler" service) or a cron entry for schedule:run.
@@ -76,6 +80,23 @@ Artisan::command('hgrm:daily-summary', function () {
     }
 })->purpose('Email daily case summaries to districts and programmes');
 
+Artisan::command('hgrm:send-scheduled-reports', function (ReportBuilder $builder) {
+    SavedReport::query()->where('schedule', '!=', 'none')->with('user')->each(function (SavedReport $report) use ($builder) {
+        $owner = $report->user;
+        if (! $owner || ! $owner->is_active || ! $owner->hasPermission('reports.view') || ! $report->isDue(now()) || empty($report->recipients)) {
+            return;
+        }
+        $rows = $builder->run($owner, $report->filters ?? [], $report->group_by);
+        $pdf = ReportPdf::render($report->name, $owner, $report->filters ?? [], $report->group_by, $rows);
+        $file = Str::slug($report->name).'-'.now()->format('Ymd').'.pdf';
+        Mail::raw("Attached is the scheduled HGRM report \"{$report->name}\" (".now()->toDateString().").\nIt contains aggregate figures only.\n\nSet up by {$owner->name} in HGRM MIS.",
+            fn ($m) => $m->to($report->recipients)->subject("[HGRM] {$report->name}")->attachData($pdf, $file, ['mime' => 'application/pdf']));
+        $report->forceFill(['last_sent_at' => now()])->save();
+        AuditLogger::log('report.sent', $report, [], ['recipients' => $report->recipients]);
+        $this->info("Sent {$report->name}");
+    });
+})->purpose('E-mail saved reports that are scheduled for today');
+
 Artisan::command('hgrm:prune-channel-sessions', function () {
     ChannelSession::query()->where('expires_at', '<', now()->subDay())->delete();
 })->purpose('Remove expired chatbot / USSD sessions');
@@ -84,6 +105,7 @@ Schedule::command('hgrm:deliver-integration-events')->everyMinute()->withoutOver
 Schedule::command('hgrm:remind-due')->dailyAt('07:00');
 Schedule::command('hgrm:escalate-overdue')->dailyAt('06:30');
 Schedule::command('hgrm:daily-summary')->dailyAt('17:00');
+Schedule::command('hgrm:send-scheduled-reports')->dailyAt('06:00');
 Schedule::command('hgrm:disable-idle-accounts')->dailyAt('01:00');
 Schedule::command('hgrm:prune-channel-sessions')->hourly();
 Schedule::command('sanctum:prune-expired --hours=24')->daily();
