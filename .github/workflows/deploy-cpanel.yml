@@ -1,0 +1,101 @@
+name: Deploy to cPanel
+
+# Builds an upload-ready release zip (no Docker) and, when the CPANEL_* secrets are set, installs it on
+# the cPanel host over SSH. The zip is also kept as a run artifact for manual upload. See docs/cpanel.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      zip: ${{ steps.build.outputs.zip }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3' # oldest supported, so the vendor folder runs on PHP 8.3 and 8.4 hosts
+          tools: composer:v2
+          extensions: mbstring, dom, fileinfo, pdo_mysql, zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Build release zip
+        id: build
+        run: |
+          zip=$(RELEASE_ID="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}" deploy/cpanel/build-release.sh dist | tail -n 1)
+          ls -la dist
+          echo "zip=$(basename "$zip")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hgrm-cpanel-release
+          path: dist/*.zip
+          retention-days: 14
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    env:
+      HOST: ${{ secrets.CPANEL_HOST }}
+      CP_USER: ${{ secrets.CPANEL_USER }}
+      PORT: ${{ secrets.CPANEL_PORT || '22' }}
+      APP_ROOT: ${{ vars.CPANEL_APP_ROOT || 'hgrm' }}
+      PHP_BIN: ${{ vars.CPANEL_PHP_BIN }}
+    steps:
+      - name: Check server settings
+        id: check
+        run: |
+          if [ -z "$HOST" ] || [ -z "$CP_USER" ]; then
+            echo "CPANEL_HOST / CPANEL_USER secrets not set: the release zip was built (see Artifacts), nothing deployed."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          name: hgrm-cpanel-release
+          path: dist
+      - name: Set up SSH
+        if: steps.check.outputs.ready == 'true'
+        env:
+          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::CPANEL_KNOWN_HOSTS not set; trusting the host key seen now. Add it as a secret to pin it."
+            ssh-keyscan -p "$PORT" "$HOST" > ~/.ssh/known_hosts
+          fi
+          printf 'Host cpanel\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n' \
+            "$HOST" "$CP_USER" "$PORT" > ~/.ssh/config
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          path: src
+          sparse-checkout: deploy/cpanel
+      - name: Check PHP on the server
+        if: steps.check.outputs.ready == 'true'
+        run: ssh cpanel "PHP_BIN='$PHP_BIN' sh -s -- --check" < src/deploy/cpanel/activate.sh
+      - name: Upload and activate
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          ssh cpanel "mkdir -p \$HOME/$APP_ROOT/incoming"
+          rsync -e ssh --partial dist/${{ needs.build.outputs.zip }} src/deploy/cpanel/activate.sh cpanel:"$APP_ROOT/incoming/"
+          ssh cpanel "cd ~ && APP_ROOT=\$HOME/$APP_ROOT PHP_BIN='$PHP_BIN' sh $APP_ROOT/incoming/activate.sh \$HOME/$APP_ROOT/incoming/${{ needs.build.outputs.zip }}"
