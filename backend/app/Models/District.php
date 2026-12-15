@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class District extends Model
 {
-    protected $fillable = ['region_id', 'code', 'name', 'notification_email'];
+    protected $fillable = ['region_id', 'code', 'name', 'notification_email', 'latitude', 'longitude'];
 
     public function region(): BelongsTo
     {

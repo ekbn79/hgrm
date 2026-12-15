@@ -17,6 +17,7 @@
         ['dashboard', 'Dashboard', 'dashboard.view', 'M3 12l2-2 7-7 7 7 2 2M5 10v10h4v-6h6v6h4V10'],
         ['cases.index', 'Cases', null, 'M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v14l-4-2-3 2-3-2-4 2V6a2 2 0 012-2z'],
         ['cases.create', 'Present a case', 'cases.create', 'M12 4v16m8-8H4'],
+        ['map', 'Map', 'dashboard.view', 'M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l4.6 2.3a1 1 0 001.4-.9V7.6a1 1 0 00-.6-.9L15 4m0 13V4m0 0L9 7'],
         ['reports.index', 'Reports', 'reports.view', 'M9 17v-6m4 6V7m4 10v-3M4 20h16'],
         ['notifications.index', 'Alerts', null, 'M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0'],
     ];

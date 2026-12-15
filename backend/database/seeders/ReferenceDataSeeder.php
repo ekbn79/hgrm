@@ -20,10 +20,18 @@ class ReferenceDataSeeder extends Seeder
             'Central' => ['DE' => 'Dedza', 'DO' => 'Dowa', 'KU' => 'Kasungu', 'LL' => 'Lilongwe', 'MC' => 'Mchinji', 'NK' => 'Nkhotakota', 'NU' => 'Ntcheu', 'NS' => 'Ntchisi', 'SA' => 'Salima'],
             'Southern' => ['BLK' => 'Balaka', 'BT' => 'Blantyre', 'CK' => 'Chikwawa', 'CZ' => 'Chiradzulu', 'MHG' => 'Machinga', 'MH' => 'Mangochi', 'MJ' => 'Mulanje', 'MN' => 'Mwanza', 'NE' => 'Neno', 'NSJ' => 'Nsanje', 'PE' => 'Phalombe', 'TO' => 'Thyolo', 'ZA' => 'Zomba'],
         ];
+        // Approximate district headquarters (boma), used to place districts on the map.
+        $coords = [
+            'CT' => [-9.70, 33.27], 'KA' => [-9.93, 33.93], 'LK' => [-12.06, 34.73], 'MZ' => [-11.90, 33.60], 'NB' => [-11.61, 34.29], 'RU' => [-11.02, 33.86],
+            'DE' => [-14.38, 34.33], 'DO' => [-13.65, 33.94], 'KU' => [-13.03, 33.48], 'LL' => [-13.97, 33.79], 'MC' => [-13.80, 32.88], 'NK' => [-12.93, 34.30],
+            'NU' => [-14.82, 34.64], 'NS' => [-13.38, 33.91], 'SA' => [-13.78, 34.46], 'BLK' => [-14.99, 34.96], 'BT' => [-15.79, 35.01], 'CK' => [-16.03, 34.80],
+            'CZ' => [-15.70, 35.18], 'MHG' => [-14.97, 35.52], 'MH' => [-14.48, 35.26], 'MJ' => [-16.03, 35.50], 'MN' => [-15.60, 34.52], 'NE' => [-15.40, 34.65],
+            'NSJ' => [-16.92, 35.26], 'PE' => [-15.80, 35.65], 'TO' => [-16.07, 35.14], 'ZA' => [-15.39, 35.32],
+        ];
         foreach ($districts as $regionName => $list) {
             $region = Region::query()->firstOrCreate(['name' => $regionName]);
             foreach ($list as $code => $name) {
-                District::query()->updateOrCreate(['code' => $code], ['name' => $name, 'region_id' => $region->id]);
+                District::query()->updateOrCreate(['code' => $code], ['name' => $name, 'region_id' => $region->id, 'latitude' => $coords[$code][0] ?? null, 'longitude' => $coords[$code][1] ?? null]);
             }
         }
 

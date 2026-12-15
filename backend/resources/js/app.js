@@ -60,3 +60,33 @@ window.hgrmChart = (el, type, labels, datasets, opts = {}) => {
 };
 
 Alpine.start();
+
+// Case map (Leaflet). District circles scale with case counts; colour shows the overdue share.
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
+window.hgrmMap = (el, { districts, points, tileUrl, attribution }) => {
+    const map = L.map(el, { scrollWheelZoom: true }).setView([-13.25, 34.3], 6);
+    L.tileLayer(tileUrl, { maxZoom: 18, attribution }).addTo(map);
+    const max = Math.max(1, ...districts.map((d) => d.total));
+    const bounds = [];
+    districts.forEach((d) => {
+        const share = d.open ? d.overdue / d.open : 0;
+        const color = d.overdue === 0 ? '#10b981' : share > 0.2 ? '#f43f5e' : '#f59e0b';
+        L.circleMarker([d.lat, d.lng], { radius: 8 + 22 * Math.sqrt(d.total / max), color, weight: 2, fillColor: color, fillOpacity: 0.35 })
+            .bindPopup(`<strong>${d.name}</strong><br>${d.total} case(s), ${d.open} open, ${d.overdue} overdue<br><a href="/cases?district_id=${d.id}">Open case list</a>`)
+            .addTo(map);
+        bounds.push([d.lat, d.lng]);
+    });
+    points.forEach((p) => {
+        const link = document.createElement('a');
+        link.href = p.url;
+        link.textContent = p.ref;
+        const box = document.createElement('div');
+        box.append(link, document.createElement('br'), p.status.replace(/_/g, ' '));
+        L.circleMarker([p.lat, p.lng], { radius: 4, color: '#38bdf8', weight: 1, fillOpacity: 0.8 }).bindPopup(box).addTo(map);
+        bounds.push([p.lat, p.lng]);
+    });
+    if (bounds.length > 1) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 9 });
+    return map;
+};

@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\Admin;
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\CaseController;
 use App\Http\Controllers\Web\DashboardController;
+use App\Http\Controllers\Web\MapController;
 use App\Http\Controllers\Web\NotificationController;
 use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\SecurityController;
@@ -28,6 +29,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/', fn () => redirect()->route(auth()->user()->hasPermission('dashboard.view') ? 'dashboard' : 'cases.index'));
     Route::get('dashboard', DashboardController::class)->middleware('permission:dashboard.view')->name('dashboard');
+    Route::get('map', MapController::class)->middleware('permission:dashboard.view')->name('map');
 
     Route::get('cases', [CaseController::class, 'index'])->name('cases.index');
     Route::get('cases/export', [CaseController::class, 'export'])->middleware('permission:cases.export')->name('cases.export');
