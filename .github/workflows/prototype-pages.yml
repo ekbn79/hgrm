@@ -2,9 +2,10 @@ name: Prototype on GitHub Pages
 
 # Publishes the clickable prototype in prototype/ (static, sample data, no server) to GitHub Pages.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Published as-is (no Jekyll), so files starting with "_" and node_modules asset folders are kept.
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-1mak7f]
     paths: ['prototype/**', '.github/workflows/prototype-pages.yml']
   workflow_dispatch:
 
