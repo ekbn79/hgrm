@@ -5,11 +5,13 @@ import { Tabs, router } from 'expo-router';
 import React from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useAuth } from '../../src/lib/auth';
+import { useAlerts } from '../../src/lib/hooks';
 import { colors, gradients } from '../../src/theme';
 
 /** Floating tab bar with a raised centre action, wallet-app style. */
 export default function TabsLayout() {
   const { can } = useAuth();
+  const { unread } = useAlerts();
   const icon = (name: keyof typeof Ionicons.glyphMap) => ({ color, focused }: { color: import("react-native").ColorValue; focused: boolean }) => (
     <Ionicons name={(focused ? name : `${name}-outline`) as any} size={24} color={color as string} />
   );
@@ -39,7 +41,14 @@ export default function TabsLayout() {
         }}
         listeners={{ tabPress: (e) => e.preventDefault() }}
       />
-      <Tabs.Screen name="alerts" options={{ tabBarIcon: icon('notifications') }} />
+      <Tabs.Screen
+        name="alerts"
+        options={{
+          tabBarIcon: icon('notifications'),
+          tabBarBadge: unread ? (unread > 99 ? '99+' : unread) : undefined,
+          tabBarBadgeStyle: { backgroundColor: colors.rose, color: '#fff', fontSize: 10, fontWeight: '800', minWidth: 18, height: 18, lineHeight: 15, borderWidth: 2, borderColor: colors.card },
+        }}
+      />
       <Tabs.Screen name="profile" options={{ tabBarIcon: icon('person-circle') }} />
     </Tabs>
   );

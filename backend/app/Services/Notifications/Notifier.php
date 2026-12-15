@@ -2,6 +2,7 @@
 
 namespace App\Services\Notifications;
 
+use App\Enums\CaseChannel;
 use App\Models\GrmCase;
 use App\Models\Setting;
 use App\Models\User;
@@ -21,8 +22,10 @@ class Notifier
 
     public function caseRegistered(GrmCase $case): void
     {
-        // Acknowledge the PAP with the tracking number (FRQ001/FRQ005)
-        if ($case->complainant?->phone && Setting::get('notifications.acknowledge_complainant', true)) {
+        // Acknowledge the PAP with the tracking number (FRQ001/FRQ005). SMS and WhatsApp conversations already
+        // reply with the number, so only other channels (walk-in, call centre, USSD, mobile, partner MIS) get this.
+        $conversational = in_array($case->channel, [CaseChannel::Sms, CaseChannel::WhatsApp], true);
+        if (! $conversational && $case->complainant?->phone && Setting::get('notifications.acknowledge_complainant', true)) {
             $this->messenger->toComplainant($case, __('sms.acknowledge', ['ref' => $case->reference]));
         }
         $this->send($this->supervisors(), $case, 'new_case', "New case {$case->reference} registered via {$case->channel->label()}");

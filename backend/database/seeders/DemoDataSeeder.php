@@ -73,6 +73,9 @@ class DemoDataSeeder extends Seeder
                 'district_id' => $district->id,
                 'traditional_authority_id' => $district->traditionalAuthorities()->inRandomOrder()->value('id'),
                 'village' => 'Village '.random_int(1, 40),
+                // Field-captured cases carry GPS near the district headquarters, for the map
+                'latitude' => ($gps = $district->latitude && random_int(0, 2)) ? $district->latitude + random_int(-250, 250) / 1000 : null,
+                'longitude' => $gps ? $district->longitude + random_int(-250, 250) / 1000 : null,
                 'beneficiary_ref' => random_int(0, 1) ? 'ML'.random_int(100000, 999999) : null,
                 'complainant' => random_int(0, 4) ? [
                     'first_name' => $firstNames[array_rand($firstNames)],

@@ -3,6 +3,8 @@ import * as SecureStore from './secure';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ApiError, api, setUnauthorizedHandler, tokenStore } from './api';
 import { outbox, wipeLocalData } from './db';
+import { loadApiUrl } from './config';
+import { DEMO_USER, demoIncomingAlert, setDemo } from './demo';
 import { registerForPush } from './push';
 import type { User } from './types';
 
@@ -11,6 +13,8 @@ type AuthCtx = {
   ready: boolean;
   offline: boolean;
   signIn: (email: string, password: string, code?: string) => Promise<void>;
+  signInDemo: () => Promise<void>;
+  demo: boolean;
   signOut: (force?: boolean) => Promise<{ blocked: number } | void>;
   can: (permission: string) => boolean;
 };
@@ -31,13 +35,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [offline, setOffline] = useState(false);
+  const [demo, setDemoState] = useState(false);
 
   // Restore the session on app start; refresh the profile in the background when online
   useEffect(() => {
     setUnauthorizedHandler(() => setUser(null));
     (async () => {
+      await loadApiUrl();
       const [token, profile] = await Promise.all([tokenStore.get(), SecureStore.getItemAsync(PROFILE)]);
       if (token && profile) {
+        if (token === 'demo') {
+          setDemo(true);
+          setDemoState(true);
+        }
         setUser(JSON.parse(profile));
         api<{ user: User }>('/auth/me')
           .then(async (res) => {
@@ -72,6 +82,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  /** Explore the app with sample data and no server (nothing is sent anywhere). */
+  const signInDemo = useCallback(async () => {
+    setDemo(true);
+    setDemoState(true);
+    await tokenStore.set('demo');
+    await SecureStore.setItemAsync(PROFILE, JSON.stringify(DEMO_USER));
+    setOffline(false);
+    setUser(DEMO_USER);
+    setTimeout(async () => {
+      demoIncomingAlert();
+      const { syncNow } = await import('./sync');
+      syncNow();
+    }, 12000);
+  }, []);
+
   const signOut = useCallback(async (force = false) => {
     const unsynced = (await outbox.list()).length;
     if (unsynced && !force) return { blocked: unsynced };
@@ -84,10 +109,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await SecureStore.deleteItemAsync(PROFILE);
     await SecureStore.deleteItemAsync(VERIFIER);
     await wipeLocalData();
+    setDemo(false);
+    setDemoState(false);
     setUser(null);
   }, []);
 
-  const value = useMemo<AuthCtx>(() => ({ user, ready, offline, signIn, signOut, can: (p) => !!user?.permissions.includes(p) }), [user, ready, offline, signIn, signOut]);
+  const value = useMemo<AuthCtx>(() => ({ user, ready, offline, demo, signIn, signInDemo, signOut, can: (p) => !!user?.permissions.includes(p) }), [user, ready, offline, demo, signIn, signInDemo, signOut]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

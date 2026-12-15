@@ -41,4 +41,4 @@ Tests: `cd backend && php artisan test` and `cd mobile && npm run typecheck`. Bo
 
 ## Production
 
-See [docs/operations.md](docs/operations.md) for the Docker deployment, TLS, backups, scheduled jobs, firewall and monitoring, [docs/staging.md](docs/staging.md) for the staging server and automatic deployments, and [docs/channels.md](docs/channels.md) for setting up USSD, SMS and WhatsApp.
+See [docs/operations.md](docs/operations.md) for the Docker deployment, TLS, backups, scheduled jobs, firewall and monitoring, [docs/staging.md](docs/staging.md) for the staging server and automatic deployments, [docs/cpanel.md](docs/cpanel.md) for cPanel hosting without Docker, and [docs/channels.md](docs/channels.md) for setting up USSD, SMS and WhatsApp.
