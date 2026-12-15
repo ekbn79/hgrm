@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "HGRM",
+    "slug": "hgrm-mobile",
+    "scheme": "hgrm",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070B16",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070B16"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "mw.gov.gender.hgrm",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "HGRM tags cases with your location so investigators can find the household.",
+        "NSCameraUsageDescription": "Attach photos of evidence to a case.",
+        "NSPhotoLibraryUsageDescription": "Attach photos of evidence to a case."
+      }
+    },
+    "android": {
+      "package": "mw.gov.gender.hgrm",
+      "adaptiveIcon": {
+        "backgroundColor": "#070B16",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["ACCESS_FINE_LOCATION", "CAMERA"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-sqlite", { "useSQLCipher": true }],
+      "expo-secure-store",
+      ["expo-location", { "locationWhenInUsePermission": "HGRM tags cases with your location so investigators can find the household." }],
+      ["expo-image-picker", { "photosPermission": "Attach photos of evidence to a case.", "cameraPermission": "Attach photos of evidence to a case." }],
+      ["expo-notifications", { "color": "#14B88A" }]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiUrl": "https://hgrm.example.gov.mw"
+    }
+  }
+}

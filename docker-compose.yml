@@ -1,0 +1,70 @@
+# HGRM MIS production stack. Copy backend/.env.example to .env at the repo root and fill in secrets first.
+# Containerised per SRS NFFRQ005 (platform independence).
+name: hgrm
+
+x-app: &app
+  build: { context: ./backend, target: app }
+  image: hgrm/app:latest
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  volumes:
+    - storage:/var/www/html/storage/app
+
+services:
+  app:
+    <<: *app
+    environment: { HGRM_ROLE: app }
+
+  queue:
+    <<: *app
+    environment: { HGRM_ROLE: worker }
+    command: ["php", "artisan", "queue:work", "--tries=5", "--max-time=3600"]
+    depends_on: [app]
+
+  scheduler:
+    <<: *app
+    environment: { HGRM_ROLE: worker }
+    command: ["php", "artisan", "schedule:work"]
+    depends_on: [app]
+
+  web:
+    build: { context: ./backend, target: web }
+    image: hgrm/web:latest
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/certs:/etc/nginx/certs:ro
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-hgrm}
+      MYSQL_USER: ${DB_USERNAME:-hgrm}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+
+volumes:
+  mysql:
+  redis:
+  storage:
