@@ -21,7 +21,7 @@ class ReportPdf
             'rows' => $rows,
             'totals' => ReportBuilder::totals($rows),
             'kpis' => $kpis,
-        ])->setPaper('a4', 'landscape')->output();
+        ])->setPaper('a4', 'landscape')->setOption(['isFontSubsettingEnabled' => true])->output();
     }
 
     public static function describeFilters(array $f): string

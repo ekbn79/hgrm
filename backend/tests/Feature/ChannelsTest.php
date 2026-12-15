@@ -58,7 +58,8 @@ class ChannelsTest extends TestCase
         $case = GrmCase::query()->with('complainant')->first();
         $this->assertSame('sms', $case->channel->value);
         $this->assertTrue($case->complainant->is_deaf);
-        $this->assertTrue(ChannelMessage::query()->where('direction', 'out')->where('body', 'like', "%{$case->reference}%")->exists());
+        // Exactly one reply with the case number (no second acknowledgement SMS)
+        $this->assertSame(1, ChannelMessage::query()->where('direction', 'out')->where('body', 'like', "%{$case->reference}%")->count());
 
         // Provider retry with the same id is ignored
         $this->post('/api/channels/sms/inbound?token=tok123', ['from' => '+265888000111', 'text' => 'I have not received my cash transfer for two months', 'id' => 'ATXid_1'])->assertOk();
